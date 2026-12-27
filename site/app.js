@@ -2,8 +2,6 @@ const list = document.querySelector('#list');
 const next = document.querySelector('#next');
 const status = document.querySelector('#status');
 let catalog = [];
-const allRecommendations = '전체 추천';
-let provider = null;
 const range = document.querySelector('#range');
 range.onchange = render;
 const cache = new Map();
@@ -23,10 +21,8 @@ function row(item, rank) {
   const label = document.createElement('span');
 
   label.append(node('strong', item.title, 'title'), node('span', (range.value === '1' ? '추천 채널 ' + item.count + '곳' : '보정점수 ' + item.score.toFixed(2) + ' · 월별 추천 ' + item.votes + '표 · ' + item.activeMonths + '개 달 · 채널 ' + item.count + '곳'), 'meta'));
-  if (provider === null) {
-    const services = [...new Set(item.refs.flatMap(ref => ref.providers))].filter(service => service !== '시청처 미확인');
-    label.append(node('span', services.join(' · ') || '시청처 미확인', 'meta'));
-  }
+  const services = [...new Set(item.refs.flatMap(ref => ref.providers))].filter(service => service !== '시청처 미확인');
+  label.append(node('span', services.join(' · ') || '시청처 미확인', 'meta'));
   const plus = node('span', '+', 'plus');
   plus.setAttribute('aria-hidden','true');
   summary.append(node('span', String(rank).padStart(2,'0'), 'rank'), label, plus);
@@ -76,18 +72,18 @@ function render() {
   if (!catalog.length) return;
   const today = koreaDay();
   if (today !== pageDay) { cache.clear(); pageDay = today; }
-  const firstDay = periodStart(today, Number(range.value));
+  const months = Number(range.value);
+  const firstDay = periodStart(today, months);
   document.querySelector('#period').textContent = firstDay.replaceAll('-', '.') + ' — ' + today.replaceAll('-', '.');
-  const key = provider + '/' + range.value;
-  if (!cache.has(key)) {
-    const rows = catalog.filter(s => (provider === null || s.provider === provider) && s.date >= firstDay && s.date <= today);
-    const pool = ranked(rows, provider, today, Number(range.value));
+  if (!cache.has(months)) {
+    const rows = catalog.filter(s => s.date >= firstDay && s.date <= today);
+    const pool = ranked(rows, null, today, months);
     const covered = new Set(pool.flatMap(item => item.breakdown.map(m => m.month))).size;
     const programs = [...new Map(rows.filter(s => s.program).map(s => [s.url,s])).values()]
       .sort((a,b) => b.date.localeCompare(a.date));
-    cache.set(key, {pool, covered, programs, start: 0});
+    cache.set(months, {pool, covered, programs, start: 0});
   }
-  const selection = cache.get(key);
+  const selection = cache.get(months);
   const {pool, covered, programs, start} = selection;
   const monthIndex = day => Number(day.slice(0,4))*12 + Number(day.slice(5,7));
   const calendarMonths = monthIndex(today) - monthIndex(firstDay) + 1;
@@ -100,7 +96,7 @@ function render() {
   }));
   document.querySelector('#programs').hidden = !programs.length;
   const batch = nextBatch(pool, start);
-  document.querySelector('#heading').textContent = (provider ?? allRecommendations) + (start ? ' 재추천' : ' 순위');
+  document.querySelector('#heading').textContent = start ? '재추천' : '전체 추천';
   list.replaceChildren(...batch.map((item, index) => row(item, index + 1)));
   const remaining = pool.length - start - batch.length;
   next.disabled = remaining === 0;
@@ -116,7 +112,6 @@ function render() {
       render();
     }
   };
-  for (const tab of document.querySelector('#providers').children) tab.setAttribute('aria-pressed', String(tab.textContent === (provider ?? allRecommendations)));
 }
 async function loadRegistry() {
   let response = await fetch('subtitle-recommendations.txt', {cache:'no-store'});
@@ -129,14 +124,6 @@ async function loadRegistry() {
       '한국어 자막에서 추천이 확인된 영상으로 집계합니다. 같은 영상에서 한 작품은 한 건으로 셉니다. 시청처는 한국 기준 확인일의 구독·광고형 서비스입니다.';
   }
   catalog = data.records;
-  const main = ['넷플릭스','디즈니+','티빙','쿠팡플레이'];
-  const others = [...new Set(catalog.map(r => r.provider))].filter(p => !main.includes(p) && p !== '시청처 미확인').sort();
-  const providers = [null, ...main, ...others, '시청처 미확인'];
-  for (const name of providers) {
-    const tab = node('button', name ?? allRecommendations);
-    tab.onclick = () => { provider = name; render(); };
-    document.querySelector('#providers').append(tab);
-  }
   const dates = catalog.map(row => row.date).sort();
   const represented = [...data.channels.values()].filter(c => c.videos.size).length;
   document.querySelector('#data-info').textContent = (data.partial ? '20년치 자막 수집 중 · 중간 집계 · ' : '') + '검색 ' + data.period.join(' ~ ') +
