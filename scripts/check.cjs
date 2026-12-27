@@ -60,3 +60,26 @@ for (const months of [2,6,12,36,60]) {
   assert.deepEqual(result.map(x=>x.title),ranked([...sample].reverse(),'N','2026-12-27',months).map(x=>x.title));
 }
 assert.ok(ranked(sample,'N','2026-12-27',1).some(x=>x.title==='promo'));
+vm.runInContext(fs.readFileSync('site/registry.js','utf8'),context);
+const parseRegistry = vm.runInContext('parseRegistry',context);
+const txt = fs.readFileSync('site/recommendations.txt','utf8');
+const registry = parseRegistry(txt);
+const channels = JSON.parse(fs.readFileSync('scripts/channels.json','utf8'));
+assert.equal(Object.keys(channels).length,31);
+assert.equal(registry.channels.size,31);
+for(const [name,id] of Object.entries(channels)) assert.equal(registry.channels.get(id).name,name);
+assert.ok(registry.total>0);
+assert.equal(registry.total,txt.split('\n').filter(s=>/^\d{4}-/.test(s)).length);
+assert.equal(registry.pending,txt.split('\n').filter(s=>s.startsWith('# 확인대기\t')).length);
+assert.equal(periodStart('2026-12-27',240),'2006-12-28');
+for(const r of registry.records) assert.ok(r.date>=registry.period[0] && r.date<=registry.period[1]);
+for(const service of new Set(registry.records.map(r=>r.provider))){
+  for(const months of [1,2,6,12,36,60,120,240]){
+    const pool=ranked(registry.records,service,registry.period[1],months);
+    const all=new Set();
+    for(let offset=0;offset<pool.length;offset+=10){
+      for(const r of nextBatch(pool,offset)){assert.ok(!all.has(r.title));all.add(r.title);}
+    }
+    assert.equal(all.size,pool.length);
+  }
+}

@@ -1,5 +1,4 @@
 FROM python:3.13-alpine
 WORKDIR /app
-COPY scripts/magazine_archive.py scripts/month_sample.py site/archive.js scripts/video_sources.py scripts/refresh.py site/sources.js ./
-ENV FEED_PATH=/data/sources.js
-CMD ["python", "-u", "refresh.py"]
+COPY scripts/record_archive.py scripts/refresh_registry.py scripts/video_sources.py scripts/channels.json site/recommendations.txt ./
+CMD ["python", "-u", "refresh_registry.py"]

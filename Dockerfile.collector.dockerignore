@@ -1,9 +1,8 @@
 *
 !scripts
-!scripts/refresh.py
-!site
-!site/sources.js
+!scripts/record_archive.py
+!scripts/refresh_registry.py
 !scripts/video_sources.py
-!scripts/month_sample.py
-!site/archive.js
-!scripts/magazine_archive.py
+!scripts/channels.json
+!site
+!site/recommendations.txt

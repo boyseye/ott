@@ -1,8 +1,7 @@
-const catalog = sources.concat(archivedSources, typeof liveSources === "undefined" ? [] : liveSources);
-const providers = [...new Set(sources.map(source => source.provider))];
 const list = document.querySelector('#list');
 const next = document.querySelector('#next');
-let provider = providers[0];
+let catalog = [];
+let provider = '넷플릭스';
 const range = document.querySelector('#range');
 range.onchange = render;
 const cache = new Map();
@@ -20,19 +19,25 @@ function row(item, rank) {
   const details = document.createElement('details');
   const summary = document.createElement('summary');
   const label = document.createElement('span');
-  const vod = ['오디세이','미트 페어런츠 4'].includes(item.title) ? ' · 개별 구매' : '';
-  label.append(node('strong', item.title, 'title'), node('span', (range.value === '1' ? '추천 매체 ' + item.count + '곳' : '보정점수 ' + item.score.toFixed(2) + ' · 월별 추천 ' + item.votes + '표 · ' + item.activeMonths + '개 달 · 매체 ' + item.count + '곳') + vod, 'meta'));
+
+  label.append(node('strong', item.title, 'title'), node('span', (range.value === '1' ? '추천 채널 ' + item.count + '곳' : '보정점수 ' + item.score.toFixed(2) + ' · 월별 추천 ' + item.votes + '표 · ' + item.activeMonths + '개 달 · 채널 ' + item.count + '곳'), 'meta'));
   const plus = node('span', '+', 'plus');
   plus.setAttribute('aria-hidden','true');
   summary.append(node('span', String(rank).padStart(2,'0'), 'rank'), label, plus);
   details.append(summary);
   if (range.value !== '1') details.append(node('p', item.breakdown.map(m =>
-    m.month + ' 추천 ' + m.votes + '곳 / 관측 매체 ' + m.total + '곳').join(' · '), 'meta'));
+    m.month + ' 추천 ' + m.votes + '곳 / 관측 채널 ' + m.total + '곳').join(' · '), 'meta'));
   for (const ref of item.refs) {
     const link = node('a', ref.author + ' · ' + ref.date + ' ↗');
     link.href = ref.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
+    details.append(link, node('p', ref.evidence, 'evidence'));
+  }
+  const guide = item.refs.find(ref => ref.guide);
+  for (const href of (guide ? guide.guide.split('|') : [])) {
+    const link = node('a', '한국 시청처 확인 · ' + guide.checked + ' ↗');
+    link.href = href; link.rel = 'noopener noreferrer'; link.target = '_blank';
     details.append(link);
   }
   li.append(details);
@@ -40,6 +45,7 @@ function row(item, rank) {
 }
 
 function render() {
+  if (!catalog.length) return;
   const today = koreaDay();
   if (today !== pageDay) { cache.clear(); pageDay = today; }
   const firstDay = periodStart(today, Number(range.value));
@@ -76,10 +82,31 @@ function render() {
   next.onclick = () => { if (remaining > 0) { selection.start += batch.length; render(); } };
   for (const tab of document.querySelector('#providers').children) tab.setAttribute('aria-pressed', String(tab.textContent === provider));
 }
-for (const name of providers) {
-  const tab = node('button',name);
-  tab.onclick = () => { provider = name; render(); };
-  document.querySelector('#providers').append(tab);
+async function loadRegistry() {
+  const response = await fetch('recommendations.txt', {cache:'no-store'});
+  if (!response.ok) throw Error('HTTP ' + response.status);
+  const data = parseRegistry(await response.text());
+  catalog = data.records;
+  const main = ['넷플릭스','디즈니+','티빙','쿠팡플레이'];
+  const others = [...new Set(catalog.map(r => r.provider))].filter(p => !main.includes(p) && p !== '시청처 미확인').sort();
+  const providers = [...main, ...others, '시청처 미확인'];
+  for (const name of providers) {
+    const tab = node('button',name);
+    tab.onclick = () => { provider = name; render(); };
+    document.querySelector('#providers').append(tab);
+  }
+  const dates = catalog.map(row => row.date).sort();
+  const represented = [...data.channels.values()].filter(c => c.videos.size).length;
+  document.querySelector('#data-info').textContent = '검색 ' + data.period.join(' ~ ') +
+    ' · 확인 기록 ' + dates[0] + ' ~ ' + dates[dates.length-1] + ' · ' +
+    represented + '/31개 출처에서 영상별 작품 추천 ' + data.total + '건 · 확인 대기 영상 ' + data.pending + '개';
+  for (const channel of data.channels.values()) {
+    document.querySelector('#channel-counts').append(node('li', channel.name + ' · 공개 목록 ' + channel.listed + '개 · 추천 확인 영상 ' + channel.videos.size + '개'));
+  }
+  render();
 }
-render();
+loadRegistry().catch(() => {
+  document.querySelector('#status').textContent = '추천 TXT를 읽지 못했습니다. 잠시 후 새로고침해 주세요.';
+  next.disabled = true;
+});
 setInterval(() => { if (koreaDay() !== pageDay) render(); }, 60000);

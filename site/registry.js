@@ -1,0 +1,33 @@
+function parseRegistry(text) {
+  const channels = new Map();
+  const records = [];
+  const seen = new Set();
+  let period, header;
+  let pending = 0;
+  for (const line of text.trimEnd().split(/\r?\n/)) {
+    const fields = line.split('\t');
+    if (fields[0] === '# 확인대기') pending++;
+    if (fields[0] === '# 검색기간') period = fields.slice(1);
+    if (fields[0] === '# 채널') channels.set(fields[1], {name: fields[2], listed: Number(fields[3]), videos: new Set()});
+    if (line.startsWith('#') || !line) continue;
+    if (!header) {
+      if (line !== '게시일\t채널ID\t채널\t작품\tOTT\t영상URL\t추천근거\t시청처근거\t시청처확인일') throw Error('TXT 열 형식 오류');
+      header = true;
+      continue;
+    }
+    const [date, id, author, title, services, url, evidence, guide, checked] = fields;
+    const channel = channels.get(id);
+    if (fields.length !== 9 || !channel || author !== channel.name || !title || !evidence ||
+        !/^\d{4}-\d\d-\d\d$/.test(date) || !/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(url) ||
+        (guide && !guide.split('|').every(url => /^https:\/\/(www\.justwatch\.com\/kr\/|www\.netflix\.com\/kr\/title\/|www\.coupangplay\.com\/content\/)/.test(url)))) throw Error('TXT 추천 기록 오류');
+    const key = url + '\t' + title;
+    if (seen.has(key)) throw Error('TXT 추천 기록 중복');
+    seen.add(key);
+    channel.videos.add(url);
+    for (const provider of services.split('|')) {
+      records.push({date, author, titles:[title], provider, url, evidence, guide, checked, program:title});
+    }
+  }
+  if (!header || !period || channels.size !== 31) throw Error('TXT 출처 목록 오류');
+  return {records, channels, period, pending, total:seen.size};
+}
