@@ -20,6 +20,13 @@ CINEMA = 'UCMYhq9OyGI5UEz_NTAoHY7A'
 CUE = re.compile(r'강력\s*추천|강추|추천작|추천드립|추천합니|꼭\s*봐야|인생\s*(?:영화|드라마)|최고의\s*(?:영화|드라마|시리즈)|압도적인 걸작')
 BLOCK = re.compile(r'걸작선|비추천|추천하지|혹평|최악|망작|보다 나은|보기 전|보기전|이후|신작 예고|예고편|추천 영상|웹툰|도서|공략')
 WORK = re.compile(r'[《≪〈]([^》≫〉]{1,55})[》≫〉]')
+SQUARE_WORK = re.compile(r'\[([^\[\]\n]{1,55})\]')
+POSITIVE_REVIEW = re.compile(r'파고들수록\s*(?:더\s*)?재(?:밌는|미있는)\s*\[[^\[\]\n]{1,55}\]\s*심층\s*리뷰[.!]?')
+
+
+def positive_headline(headline):
+    return not BLOCK.search(headline) and (CUE.search(headline) or POSITIVE_REVIEW.fullmatch(headline))
+
 
 
 def load(path):
@@ -45,11 +52,11 @@ def extract(details):
     description = details.get('shortDescription','')
     if details['channelId'] == CINEMA and not re.search(r'시네[마미]\s*지옥', headline + ' ' + description):
         return []
-    if BLOCK.search(headline) or not CUE.search(headline):
+    if not positive_headline(headline):
         return []
     # For automatic votes, require an explicitly endorsed named title in the headline.
     # Roundups and ambiguous descriptions stay in the TXT review queue.
-    works = set(WORK.findall(headline))
+    works = set(WORK.findall(headline) + SQUARE_WORK.findall(headline))
     if len(works) != 1:
         return []
     work = works.pop().strip()
@@ -96,7 +103,7 @@ def refresh():
             return
         cid=details['channelId']
         date=str(korean_day(details['date']))
-        if CUE.search(details['title']) and not BLOCK.search(details['title']):
+        if positive_headline(details['title']):
             if cid!=CINEMA or re.search(r'시네[마미]\s*지옥',details['title']+' '+details.get('shortDescription','')):
                 pending[url]=(cid,' '.join(details['title'].split()))
         for title in extract(details):

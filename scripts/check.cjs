@@ -108,6 +108,8 @@ if (fs.existsSync('site/subtitle-recommendations.txt') || fs.existsSync('site/su
   const twoMonths = ranked(merged.records, null, '2026-12-28', 2);
   assert.ok(month.find(wildHorseNine).refs.some(record => record.date === '2026-12-02'));
   assert.equal(twoMonths.find(wildHorseNine).refs.filter(record => record.url.endsWith('DtJrxNc-8kM')).length, 1);
+  assert.ok(!month.find(wildHorseNine).refs.some(record => record.url.endsWith('bGr-0Sod_qw')));
+  assert.equal(twoMonths.find(wildHorseNine).refs.filter(record => record.url.endsWith('bGr-0Sod_qw')).length, 1);
   assert.ok(!month.find(heartOfTheBeast)?.refs.some(record => record.date === '2026-10-30'));
   assert.ok(twoMonths.find(heartOfTheBeast).refs.some(record => record.date === '2026-10-30'));
   assert.ok(subtitles.total > 0);
