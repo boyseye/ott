@@ -14,7 +14,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify recommendations
-        run: node scripts/check.cjs
+        run: |
+          node scripts/check.cjs
+          python3 -m unittest discover -s scripts -p 'test_refresh_registry.py'
       - name: Build web and collector images
         run: |
           docker build -t "ott-web:$GITHUB_SHA" .

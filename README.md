@@ -16,6 +16,11 @@
 
 저장소 루트에서 `python3 -m http.server 8080 --directory site`로 정적 미리보기를 열고 `node scripts/check.cjs`로 TXT 형식, 날짜 경계와 재추천을 검사합니다. `scripts/channels.json`에 채널 ID가 있습니다. 초기 자료는 공개 영상·쇼츠·라이브 목록을 조사하고 추천 표현을 선별한 뒤 게시일과 작품을 대조해 작성했습니다. `python3 scripts/record_archive.py --help`에서 검토된 기록을 TXT로 내보내는 형식을 확인할 수 있습니다.
 
+저장된 영상 메타데이터를 기존 추천 기록과 대조하려면 저장소 루트에서
+`python3 scripts/audit_registry.py METADATA_DIR --start 2006-12-28 --end 2026-12-28`을 실행합니다.
+메타데이터 디렉터리는 영상 ID별 JSON을 담습니다. 명령은 검토 후보를 TSV로 출력합니다.
+수집기 판정은 `python3 -m unittest discover -s scripts -p 'test_refresh_registry.py'`로 검사합니다.
+
 ## 운영
 
-GitHub Actions가 테스트한 ARM64 웹·수집기 이미지를 내보냅니다. 해당 커밋을 체크아웃한 후 `scripts/deploy.sh COMMIT_SHA /path/to/ott-images.tar.gz`로 배포합니다. nginx는 갱신된 볼륨의 TXT를 우선 제공하고 첫 실행에는 이미지의 초기 TXT를 제공합니다. 수집기는 6시간마다 채널 RSS와 제한된 수의 과거 후보를 확인하고 TXT를 원자적으로 교체합니다. 날짜·채널·작품을 확인하지 못한 후보는 순위에서 제외합니다.
+GitHub Actions가 테스트한 ARM64 웹·수집기 이미지를 내보냅니다. 해당 커밋을 체크아웃한 후 `scripts/deploy.sh COMMIT_SHA /path/to/ott-images.tar.gz`로 배포합니다. nginx는 갱신된 볼륨의 TXT를 우선 제공하고 첫 실행에는 이미지의 초기 TXT를 제공합니다. 수집기는 6시간마다 채널 RSS와 제한된 수의 과거 후보를 확인하고 TXT를 원자적으로 교체합니다. 날짜·채널·작품을 확인한 추천을 집계합니다. 영상에 호평이 있고 게시자 설명에 작품명이 명시된 경우 시청처가 아직 미확인이어도 추천을 등록합니다.

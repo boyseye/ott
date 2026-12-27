@@ -1,0 +1,75 @@
+from datetime import datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import refresh_registry
+from record_archive import KST
+
+from refresh_registry import CINEMA, extract, positive_headline
+
+
+def video(title, description='', channel='critic'):
+    return {'title': title, 'shortDescription': description, 'channelId': channel}
+
+
+class RecommendationExtractionTests(unittest.TestCase):
+    def test_reads_publisher_title_credit(self):
+        details = video('감히 명작이라 부를 진짜 수작 [결말포함]',
+                        '제목 : 제로 포커스 / Zero Focus, 2009년\n감독 : 이누도 잇신')
+        self.assertEqual(extract(details), ['제로 포커스'])
+
+    def test_reads_credit_despite_decorative_quotes_in_headline(self):
+        details = video('🔥"무조건" 봐야하는 신작🔥 신의 구슬 몰아보기',
+                        '오늘 전해드린 작품은 JTBC 드라마 [신의 구슬] 5~6화 내용입니다.')
+        self.assertEqual(extract(details), ['신의 구슬'])
+
+    def test_accepts_clear_review_title(self):
+        details = video('파고들수록 더 재밌는 [와일드 호스 나인] 심층 리뷰')
+        self.assertEqual(extract(details), ['와일드 호스 나인'])
+
+    def test_disagreement_stays_unconfirmed(self):
+        self.assertEqual(extract(video('강력 추천 《파묘》', '제목 : 검은 사제들')), [])
+
+    def test_discussion_and_teasers_are_not_recommendations(self):
+        for headline in ('[와일드 호스 나인] 심층 리뷰', '신작 예고편 《파묘》 강력 추천',
+                         '《파묘》 뜨기 전 꼭 봐야 하는 영화',
+                         '개봉 전 꼭 봐야 하는 《블랙 위도우》 영상'):
+            with self.subTest(headline=headline):
+                self.assertFalse(positive_headline(headline))
+
+    def test_cinema_hell_requires_show_context(self):
+        headline = '무조건 봐야 할 신작! 《다음 소희》!'
+        self.assertEqual(extract(video(headline, channel=CINEMA)), [])
+        self.assertEqual(extract(video(headline, '시네마 지옥', CINEMA)), ['다음 소희'])
+
+
+    def test_publishes_reviewed_seed_before_fetching(self):
+        with TemporaryDirectory() as directory:
+            app = Path(directory)
+            seed = app / 'recommendations.txt'
+            target = app / 'live.txt'
+            channel_id = 'test-channel'
+            (app / 'channels.json').write_text('{"테스트 채널": "test-channel"}', encoding='utf-8')
+            day = datetime.now(KST).date()
+            new_url = 'https://www.youtube.com/watch?v=aaaaaaaaaaa'
+            old_url = 'https://www.youtube.com/watch?v=bbbbbbbbbbb'
+            new = (day.isoformat(), channel_id, '테스트 채널', '새 작품', '시청처 미확인', new_url, '추천 근거', '', '-')
+            old = (day.isoformat(), channel_id, '테스트 채널', '기존 작품', '시청처 미확인', old_url, '추천 근거', '', '-')
+            channels = {'테스트 채널': channel_id}
+            refresh_registry.save(seed, channels, [new], {}, day)
+            refresh_registry.save(target, channels, [old], {}, day)
+
+            def check_before_feed(_):
+                records, _, _ = refresh_registry.load(target)
+                self.assertIn((new_url, '새 작품'), records)
+                self.assertIn((old_url, '기존 작품'), records)
+                return []
+
+            with patch.multiple(refresh_registry, APP=app, SEED=seed, TARGET=target, feed=check_before_feed):
+                refresh_registry.refresh()
+
+
+if __name__ == '__main__':
+    unittest.main()
