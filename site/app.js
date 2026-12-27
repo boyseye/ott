@@ -10,6 +10,7 @@ projectorToggle.onclick = () => {
   projectorToggle.setAttribute('aria-label', '영사기 ' + action);
 };
 let catalog = [];
+let archivePartial = true;
 let posters = new Map();
 const range = document.querySelector('#range');
 range.onchange = render;
@@ -111,6 +112,7 @@ function render() {
   status.textContent += remaining
     ? ' · 재추천 가능 ' + remaining + '편'
     : ' · 재추천할 작품이 더 없습니다.';
+  if (months === 240 && archivePartial) status.textContent += ' · 20년 자료 수집 중';
   next.onclick = () => {
     if (remaining > 0) {
       selection.start += batch.length;
@@ -132,6 +134,7 @@ async function loadRegistry() {
     if (!subtitleResponse.ok) throw Error('HTTP ' + subtitleResponse.status);
     const subtitles = parseRegistry(await subtitleResponse.text(), 33);
     data = combineRegistries(base, subtitles);
+    archivePartial = data.partial;
   }
   posters = new Map(Object.entries((await posterIndex) ?? {}));
   catalog = data.records;

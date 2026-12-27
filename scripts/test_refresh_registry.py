@@ -41,6 +41,12 @@ class RecommendationExtractionTests(unittest.TestCase):
             with self.subTest(headline=headline):
                 self.assertFalse(positive_headline(headline))
 
+    def test_publisher_review_verdict(self):
+        title = '[스포있는리뷰] 타이타닉 - 이 영화를 볼 때마다 눈물을 흘린다'
+        self.assertEqual(extract(video(title, '0:00 오프닝\n2:47 총평: 명작은 명작이다')), ['타이타닉'])
+        self.assertEqual(extract(video(title, '0:00 오프닝\n2:47 총평: 명작은 아니다')), [])
+        self.assertEqual(extract(video(title, '0:00 오프닝\n2:47 다른 영화도 명작이다')), [])
+
     def test_cinema_hell_requires_show_context(self):
         headline = '무조건 봐야 할 신작! 《다음 소희》!'
         self.assertEqual(extract(video(headline, channel=CINEMA)), [])

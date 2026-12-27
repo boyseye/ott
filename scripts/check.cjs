@@ -116,6 +116,12 @@ if (fs.existsSync('site/subtitle-recommendations.txt') || fs.existsSync('site/su
   const heartOfTheBeast = item => item.title === '하트 오브 비스트';
   const month = ranked(merged.records, null, '2026-12-28', 1);
   const twoMonths = ranked(merged.records, null, '2026-12-28', 2);
+  const historical = ranked(merged.records, null, '2026-12-28', 240);
+  for (const [title, id] of [
+    ['기생충','3cMdHR2hOTA'], ['타이타닉','fkEDlbzJHrg'], ['이터널 선샤인','AvHIo7dCCds'], ['포레스트 검프','WSbju_KQg0A']
+  ]) {
+    assert.ok(historical.find(item => item.title === title)?.refs.some(ref => ref.url.endsWith(id)), title);
+  }
   assert.ok(month.find(wildHorseNine).refs.some(record => record.date === '2026-12-02'));
   assert.equal(twoMonths.find(wildHorseNine).refs.filter(record => record.url.endsWith('DtJrxNc-8kM')).length, 1);
   assert.ok(!month.find(wildHorseNine).refs.some(record => record.url.endsWith('bGr-0Sod_qw')));

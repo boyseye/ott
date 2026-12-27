@@ -31,6 +31,12 @@ BLOCK = re.compile(r'걸작선|비추천|추천하지|혹평|최악|망작|폭�
 WORK = re.compile(r'[《≪〈]([^》≫〉]{1,55})[》≫〉]')
 SQUARE_WORK = re.compile(r'\[([^\[\]\n]{1,55})\]')
 POSITIVE_REVIEW = re.compile(r'파고들수록\s*(?:더\s*)?재(?:밌는|미있는)\s*\[[^\[\]\n]{1,55}\]\s*심층\s*리뷰[.!]?')
+REVIEW_TITLE = re.compile(r'^\[[^\[\]\n]{0,20}(?:리뷰|감상평)[^\[\]\n]{0,10}\]\s+(.{2,55}?)\s+[-–—]\s+')
+REVIEW_VERDICT = re.compile(
+    r'^\s*(?:\d+:)?\d{1,2}:\d{2}\s+(?:총평|최종\s*평가)\s*[:：]\s*'
+    r'(?:명작은\s*명작(?:이다|이네요)|(?:정말|진짜)\s*(?:좋은\s*영화|명작)|(?:강력|적극)\s*추천)'
+    r'(?:[.!\s]*$)', re.M
+)
 TITLE_LABEL = re.compile(r'^\s*(?:영화\s*)?제목\s*[:：]\s*([^\n]{1,110})', re.M)
 DESCRIPTION_CREDIT = re.compile(
     r'^\s*(?:🎬\s*)?(?:오늘\s*전해\s*드린\s*작품은|오늘의\s*영화\s*리뷰[,，]?)'
@@ -44,6 +50,10 @@ GENERIC_TITLE = re.compile(
 
 def positive_headline(headline):
     return not BLOCK.search(headline) and bool(CUE.search(headline) or POSITIVE_REVIEW.fullmatch(headline))
+
+
+def candidate_headline(headline):
+    return positive_headline(headline) or bool(REVIEW_TITLE.match(headline))
 
 
 def described_works(description):
@@ -77,9 +87,13 @@ def extract(details):
     description = details.get('shortDescription','')
     if details['channelId'] == CINEMA and not re.search(r'시네[마미]\s*지옥', headline + ' ' + description):
         return []
-    if not positive_headline(headline) or re.search(r'배우들이 꼽은|인생\s*영화까지', headline):
+    review = REVIEW_TITLE.match(headline)
+    endorsed_review = review and REVIEW_VERDICT.search(description[:2500]) and not BLOCK.search(headline)
+    if not (positive_headline(headline) or endorsed_review) or re.search(r'배우들이 꼽은|인생\s*영화까지', headline):
         return []
     headline_works = {title.strip() for title in WORK.findall(headline) + SQUARE_WORK.findall(headline)}
+    if endorsed_review:
+        headline_works.add(review.group(1).strip())
     headline_works = {title for title in headline_works if title and not GENERIC_TITLE.search(title)}
     credited = described_works(description)
     if '웹툰' in headline and not credited:
@@ -120,7 +134,7 @@ def indexed_candidates(path, channel_ids, known_urls):
             channel_id, _, _, url, title, _ = fields
             if (channel_id in channel_ids and url not in known_urls
                     and re.fullmatch(r'https://www\.youtube\.com/watch\?v=[\w-]{11}', url)
-                    and positive_headline(title)):
+                    and candidate_headline(title)):
                 yield url, (channel_id, title)
 
 
@@ -183,7 +197,7 @@ def refresh():
         url='https://www.youtube.com/watch?v='+details['videoId']
         cid=details['channelId']
         date=str(korean_day(details['date']))
-        if positive_headline(details['title']):
+        if candidate_headline(details['title']):
             if cid!=CINEMA or re.search(r'시네[마미]\s*지옥',details['title']+' '+details.get('shortDescription','')):
                 pending[url]=(cid,' '.join(details['title'].split()))
         for title in extract(details):
