@@ -32,6 +32,5 @@ function ranked(sources, provider, today, months = 1) {
 }
 
 function nextBatch(pool, start) {
-  if (pool.length <= 10) return pool;
-  return Array.from({length: Math.min(10, pool.length - 10)}, (_, i) => pool[(start + i) % pool.length]);
+  return pool.slice(start, start + 10);
 }

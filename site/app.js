@@ -4,8 +4,7 @@ const list = document.querySelector('#list');
 const next = document.querySelector('#next');
 let provider = providers[0];
 const range = document.querySelector('#range');
-let start = 0;
-range.onchange = () => { start = 0; render(); };
+range.onchange = render;
 const cache = new Map();
 let pageDay = koreaDay();
 
@@ -40,7 +39,7 @@ function row(item, rank) {
 
 function render() {
   const today = koreaDay();
-  if (today !== pageDay) { start = 0; cache.clear(); pageDay = today; }
+  if (today !== pageDay) { cache.clear(); pageDay = today; }
   const firstDay = periodStart(today, Number(range.value));
   document.querySelector('#period').textContent = firstDay.replaceAll('-', '.') + ' — ' + today.replaceAll('-', '.');
   const key = provider + '/' + range.value;
@@ -50,9 +49,10 @@ function render() {
     const covered = new Set(rows.filter(s => s.titles.length).map(s => s.date.slice(0,7))).size;
     const programs = [...new Map(rows.filter(s => s.program).map(s => [s.url,s])).values()]
       .sort((a,b) => b.date.localeCompare(a.date));
-    cache.set(key, {pool, covered, programs});
+    cache.set(key, {pool, covered, programs, start: 0});
   }
-  const {pool, covered, programs} = cache.get(key);
+  const selection = cache.get(key);
+  const {pool, covered, programs, start} = selection;
   const monthIndex = day => Number(day.slice(0,4))*12 + Number(day.slice(5,7));
   document.querySelector('#coverage').textContent = range.value === '1' ? '' :
     '기간에 걸친 달 ' + (monthIndex(today)-monthIndex(firstDay)+1) + '개 중 추천 근거가 있는 달 ' + covered + '개 (첫달·끝달 일부 포함)';
@@ -61,17 +61,20 @@ function render() {
     a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
   }));
   document.querySelector('#programs').hidden = !programs.length;
-  const batch = start === 0 ? pool.slice(0,10) : nextBatch(pool, start);
+  const batch = nextBatch(pool, start);
   document.querySelector('#heading').textContent = provider + (start ? ' 다시 고른 작품' : ' 추천 TOP 10');
   document.querySelector('#status').textContent = pool.length ? '추천 후보 ' + pool.length + '편 중 ' + batch.length + '편' : '선택한 기간에 등록된 추천이 없습니다.';
-  list.replaceChildren(...batch.map(item => row(item, pool.indexOf(item) + 1)));
-  next.disabled = pool.length < 20;
-  next.onclick = () => { start = (start + 10) % pool.length; render(); };
+  list.replaceChildren(...batch.map((item, index) => row(item, index + 1)));
+  const remaining = pool.length - start - batch.length;
+  next.disabled = remaining === 0;
+  if (pool.length) document.querySelector('#status').textContent += remaining
+    ? ' · 남은 작품 ' + remaining + '편' : ' · 모든 작품을 확인했습니다.';
+  next.onclick = () => { if (remaining > 0) { selection.start += batch.length; render(); } };
   for (const tab of document.querySelector('#providers').children) tab.setAttribute('aria-pressed', String(tab.textContent === provider));
 }
 for (const name of providers) {
   const tab = node('button',name);
-  tab.onclick = () => { provider = name; start = 0; render(); };
+  tab.onclick = () => { provider = name; render(); };
   document.querySelector('#providers').append(tab);
 }
 render();

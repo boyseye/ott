@@ -11,13 +11,17 @@ for (const source of sources) {
 for (const provider of new Set(sources.map(s => s.provider))) {
   const pool = ranked(sources, provider, '2026-12-27');
   assert.ok(pool.length >= 20,provider);
-  let last = pool.slice(0,10);
-  for(let turn = 1; turn <= pool.length; turn++) {
-    const batch = nextBatch(pool, (turn * 10) % pool.length);
-    assert.equal(batch.length,10);
-    assert.equal(new Set([...last,...batch]).size,20);
-    last = batch;
+  const seen = new Set();
+  for (let start = 0; start < pool.length; start += 10) {
+    const batch = nextBatch(pool, start);
+    assert.equal(batch.length, Math.min(10, pool.length - start));
+    for (const item of batch) {
+      assert.ok(!seen.has(item.title));
+      seen.add(item.title);
+    }
   }
+  assert.equal(seen.size, pool.length);
+  assert.equal(nextBatch(pool, pool.length).length, 0);
   console.log(provider, pool.length);
 }
 const source = {...sources[0], titles:['A']};
