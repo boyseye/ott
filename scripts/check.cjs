@@ -23,3 +23,13 @@ for (const provider of new Set(sources.map(s => s.provider))) {
 const source = {...sources[0], titles:['A']};
 const boundary = ['2026-11-27','2026-11-28','2026-12-28'].map((date,i) => ({...source,date,url:'https://example.org/' + i}));
 assert.equal(ranked(boundary,source.provider,'2026-12-27')[0].refs.length,1);
+
+const periodStart = vm.runInContext('periodStart',context);
+assert.equal(periodStart('2024-03-31',1),'2024-03-01');
+assert.equal(periodStart('2024-02-29',12),'2023-03-01');
+for (const months of [1,2,6,12,36,60]) {
+  const begin = periodStart('2026-12-27', months);
+  const previous = new Date(Date.parse(begin)-86400000).toISOString().slice(0,10);
+  const refs = [previous, begin, '2026-12-27', '2026-12-28'].map(date => ({...source,date,url:'https://example.org/'+date}));
+  assert.deepEqual(Array.from(ranked(refs,source.provider,'2026-12-27',months)[0].refs,s=>s.date),['2026-12-27',begin]);
+}

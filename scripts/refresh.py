@@ -158,8 +158,9 @@ def editorial_picks(author, url, catalog):
 def refresh():
     today = datetime.now(KST).date()
     cutoff = (today - timedelta(days=29)).isoformat()
+    archive_cutoff = today.replace(year=today.year - 5, day=28 if today.month == 2 and today.day == 29 else today.day).isoformat()
     saved = json.loads(TARGET.read_text()[len(PREFIX):].strip().rstrip(";")) if TARGET.exists() else []
-    records = {(s["provider"], s["url"]): s for s in saved if s["date"] >= cutoff}
+    records = {(s["provider"], s["url"]): s for s in saved if s["date"] > archive_cutoff}
     feeds = [youtube(), coupang(), tving(),
              articles("gflix.kr", "디즈니플러스 영화 추천", "디즈니+", "지플릭스", cutoff)]
     seed_path = Path(__file__).resolve().parent / "sources.js"
@@ -176,7 +177,7 @@ def refresh():
         try:
             for s in feed:
                 s["titles"] = list(dict.fromkeys(t.strip() for t in s["titles"] if t.strip()))
-                if s["titles"] and cutoff <= s["date"] <= today.isoformat() and urlparse(s["url"]).scheme == "https":
+                if s["titles"] and archive_cutoff < s["date"] <= today.isoformat() and urlparse(s["url"]).scheme == "https":
                     records[(s["provider"], s["url"])] = s
         except Exception:
             logging.exception("Source refresh failed")

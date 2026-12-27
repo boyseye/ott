@@ -386,5 +386,68 @@ const sources = [
       "타인의 이름으로",
       "기프트"
     ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "date": "2026-08-27",
+    "author": "쿠팡 뉴스룸",
+    "url": "https://news.coupang.com/archives/65964/",
+    "titles": [
+      "직장인들 시즌 3",
+      "랜턴스"
+    ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "date": "2026-05-28",
+    "author": "쿠팡 뉴스룸",
+    "url": "https://news.coupang.com/archives/62858/",
+    "titles": [
+      "살목지",
+      "봉주르빵집"
+    ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "date": "2024-12-16",
+    "author": "쿠팡 뉴스룸",
+    "url": "https://news.coupang.com/archives/49417/",
+    "titles": [
+      "슈팅스타",
+      "매트릭스"
+    ]
+  },
+  {
+    "provider": "넷플릭스",
+    "date": "2024-12-31",
+    "author": "넷플릭스 코리아",
+    "url": "https://www.youtube.com/watch?v=-HbVV203-5o",
+    "titles": [
+      "외교관",
+      "웬즈데이",
+      "살인자ㅇ난감",
+      "블랙 미러",
+      "돌풍",
+      "결혼 이야기"
+    ]
+  },
+  {
+    "provider": "티빙",
+    "date": "2022-12-20",
+    "author": "이코노미코리아",
+    "url": "https://kr.economy.ac/news/2022/12/2022128455",
+    "titles": [
+      "로스트 크리스마스",
+      "해피 뉴 이어"
+    ]
+  },
+  {
+    "provider": "넷플릭스",
+    "date": "2022-12-20",
+    "author": "이코노미코리아",
+    "url": "https://kr.economy.ac/news/2022/12/2022128455",
+    "titles": [
+      "스펜서"
+    ]
   }
 ];

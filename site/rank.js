@@ -2,8 +2,17 @@ function koreaDay(now = new Date()) {
   return new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 10);
 }
 
-function ranked(sources, provider, today) {
-  const cutoff = new Date(Date.parse(today) - 29 * 86400000).toISOString().slice(0, 10);
+function periodStart(today, months) {
+  const end = new Date(today);
+  const year = end.getUTCFullYear();
+  const month = end.getUTCMonth() - months;
+  const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const day = Math.min(end.getUTCDate(), last);
+  return new Date(Date.UTC(year, month, day + 1)).toISOString().slice(0, 10);
+}
+
+function ranked(sources, provider, today, months = 1) {
+  const cutoff = periodStart(today, months);
   const titles = new Map();
   for (const source of sources) {
     if (source.provider !== provider || source.date < cutoff || source.date > today) continue;
