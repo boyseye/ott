@@ -77,7 +77,7 @@ def export(evidence, cache, output, start, end, partial=False):
                 reason += f" ({second // 60}:{second % 60:02d})"
             url = "https://www.youtube.com/watch?v=" + video
             writer.writerow([entry["date"], entry["channelId"], entry["source"], title,
-                             "|".join(services) or "시청처 미확인", url, reason, source_url, checked])
+                             "|".join(services) or "시청처 미확인", url, reason, source_url, checked or "-"])
 
     with (output / "subtitle-totals.txt").open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file, delimiter="\t", lineterminator="\n")
