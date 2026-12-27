@@ -1,5 +1,6 @@
 const list = document.querySelector('#list');
 const next = document.querySelector('#next');
+const status = document.querySelector('#status');
 let catalog = [];
 let provider = '넷플릭스';
 const range = document.querySelector('#range');
@@ -72,14 +73,22 @@ function render() {
   }));
   document.querySelector('#programs').hidden = !programs.length;
   const batch = nextBatch(pool, start);
-  document.querySelector('#heading').textContent = provider + (start ? ' 다시 고른 작품' : (range.value === '1' ? ' 추천 TOP 10' : ' 수집 표본 추천순'));
-  document.querySelector('#status').textContent = pool.length ? '추천 후보 ' + pool.length + '편 중 ' + batch.length + '편' : '선택한 기간에 등록된 추천이 없습니다.';
+  document.querySelector('#heading').textContent = provider + (start ? ' 재추천' : ' 추천 순위');
   list.replaceChildren(...batch.map((item, index) => row(item, index + 1)));
   const remaining = pool.length - start - batch.length;
   next.disabled = remaining === 0;
-  if (pool.length) document.querySelector('#status').textContent += remaining
-    ? ' · 남은 작품 ' + remaining + '편' : ' · 모든 작품을 확인했습니다.';
-  next.onclick = () => { if (remaining > 0) { selection.start += batch.length; render(); } };
+  status.textContent = pool.length
+    ? '확인된 추천 ' + pool.length + '편 중 ' + (start + 1) + '–' + (start + batch.length) + '번째 작품 표시'
+    : '선택한 기간과 OTT에 확인된 추천이 없습니다.';
+  status.textContent += remaining
+    ? ' · 재추천 가능 ' + remaining + '편'
+    : ' · 재추천할 작품이 더 없습니다.';
+  next.onclick = () => {
+    if (remaining > 0) {
+      selection.start += batch.length;
+      render();
+    }
+  };
   for (const tab of document.querySelector('#providers').children) tab.setAttribute('aria-pressed', String(tab.textContent === provider));
 }
 async function loadRegistry() {
@@ -89,10 +98,12 @@ async function loadRegistry() {
   if (!response.ok) throw Error('HTTP ' + response.status);
   const data = parseRegistry(await response.text(), subtitles ? 33 : 31);
   if (subtitles) {
-    const download = document.querySelector('.archive-link a');
-    download.href = 'subtitle-totals.txt';
-    download.download = 'subtitle-totals.txt';
-    download.textContent = (data.partial ? '작품별 추천 중간 집계' : '작품별 추천 집계') + ' TXT 다운로드 ↓';
+    const download = document.querySelector('#recommendation-records');
+    download.href = 'subtitle-recommendations.txt';
+    download.download = 'subtitle-recommendations.txt';
+    const totals = document.querySelector('#subtitle-totals');
+    totals.hidden = false;
+    if (data.partial) totals.querySelector('a').textContent = '작품별 추천 중간 집계 TXT 다운로드';
     document.querySelector('#source-method').textContent =
       '한국어 자막에서 추천이 확인된 영상으로 집계합니다. 같은 영상에서 한 작품은 한 건으로 셉니다. 시청처는 한국 기준 확인일의 구독·광고형 서비스입니다.';
   }
@@ -119,7 +130,7 @@ async function loadRegistry() {
   render();
 }
 loadRegistry().catch(() => {
-  document.querySelector('#status').textContent = '추천 TXT를 읽지 못했습니다. 잠시 후 새로고침해 주세요.';
+  status.textContent = '추천 TXT를 읽지 못했습니다. 잠시 후 새로고침해 주세요.';
   next.disabled = true;
 });
 setInterval(() => { if (koreaDay() !== pageDay) render(); }, 60000);
