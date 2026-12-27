@@ -1,5 +1,7 @@
 """Refresh verified recommendations in the same TXT served by nginx."""
+from collections import defaultdict
 from datetime import datetime
+from itertools import islice, zip_longest
 import json
 import logging
 import os
@@ -15,6 +17,7 @@ from video_sources import embedded
 
 APP = Path(__file__).resolve().parent
 SEED = APP / 'recommendations.txt'
+PUBLIC_INDEX = APP / 'public-videos.txt'
 TARGET = Path(os.environ.get('REGISTRY_PATH', '/data/recommendations.txt'))
 CINEMA = 'UCMYhq9OyGI5UEz_NTAoHY7A'
 CUE = re.compile(
@@ -106,11 +109,42 @@ def watch(url,cid):
         return dict(d,date=date)
 
 
-def publish(channels, rows, counts, pending, today):
+def indexed_candidates(path, channel_ids, known_urls):
+    if not path.exists():
+        return
+    with path.open(encoding='utf-8') as index:
+        for line in index:
+            fields = line.rstrip('\n').split('\t')
+            if len(fields) != 6:
+                continue
+            channel_id, _, _, url, title, _ = fields
+            if (channel_id in channel_ids and url not in known_urls
+                    and re.fullmatch(r'https://www\.youtube\.com/watch\?v=[\w-]{11}', url)
+                    and positive_headline(title)):
+                yield url, (channel_id, title)
+
+
+def rotate_channels(channel_ids, cursor):
+    offset = cursor % len(channel_ids)
+    return channel_ids[offset:] + channel_ids[:offset]
+
+
+def review_order(pending, tried, day, channel_ids):
+    by_channel = defaultdict(list)
+    for url, (channel_id, _) in pending.items():
+        if tried.get(url) != day:
+            by_channel[channel_id].append(url)
+    queues = [sorted(by_channel[channel_id], key=lambda url: tried.get(url, '')) for channel_id in channel_ids]
+    return (url for turn in zip_longest(*queues) for url in turn if url is not None)
+
+
+def publish(channels, rows, counts, pending, today, last_feed):
     TARGET.parent.mkdir(exist_ok=True,parents=True)
     temp=TARGET.with_suffix('.tmp')
     save(temp,channels,rows.values(),counts,today)
     with temp.open('a') as f:
+        for channel_id, day in sorted(last_feed.items()):
+            print('# 피드확인', channel_id, day, sep='\t', file=f)
         f.write('# 확인대기 영상은 집계에서 제외.\n')
         for url,(cid,title) in pending.items():
             print('# 확인대기',cid,url,' '.join(title.split()),sep='\t',file=f)
@@ -128,13 +162,24 @@ def refresh():
     today=datetime.now(KST).date()
     seed_changed = not TARGET.exists() or any(rows.get(key) != row for key, row in seed.items())
     rows.update(seed)
+    known = {(url, norm(title)) for url, title in rows}
+    known_urls = {url for url, _ in known}
+    for url, info in indexed_candidates(PUBLIC_INDEX, names, known_urls):
+        pending.setdefault(url, info)
+    state_path = TARGET.with_suffix('.state')
+    state = json.loads(state_path.read_text()) if state_path.exists() else {}
+    tried = state.get('reviews', state)
+    last_feed = state.get('last_feed', {})
+    next_feed = state.get('next_feed', 0)
+    next_review = state.get('next_review', 0)
+    channel_ids = list(names)
     if seed_changed:
         # Publish reviewed changes before the external fetches, which can take several minutes.
-        publish(channels, rows, counts, pending, today)
-    known = {(url, norm(title)) for url, title in rows}
-    state_path=TARGET.with_suffix('.state')
-    tried=json.loads(state_path.read_text()) if state_path.exists() else {}
+        publish(channels, rows, counts, pending, today, last_feed)
+    availability_limited = False
+
     def consider(details):
+        nonlocal availability_limited
         url='https://www.youtube.com/watch?v='+details['videoId']
         cid=details['channelId']
         date=str(korean_day(details['date']))
@@ -146,7 +191,16 @@ def refresh():
             if key in known:
                 pending.pop(url, None)
                 continue
-            services,guide=availability(title)
+            services, guide = [], ''
+            if not availability_limited:
+                try:
+                    services, guide = availability(title)
+                except HTTPError as error:
+                    if error.code == 429:
+                        availability_limited = True
+                    logging.warning('Availability for %s: %s', title, error)
+                except (OSError, ValueError, KeyError) as error:
+                    logging.warning('Availability for %s: %s', title, error)
             # A publisher's explicit work credit can establish identity before OTT availability.
             if not guide and title not in described_works(details.get('shortDescription', '')):
                 continue
@@ -154,40 +208,57 @@ def refresh():
                              details['title'],guide,today.isoformat())
             pending.pop(url,None)
             known.add(key)
-    limited=False
-    for cid in names:
+    limited = False
+    checked_feeds = 0
+    for position, cid in enumerate(rotate_channels(channel_ids, next_feed)):
         try:
             for details in feed(cid):
                 consider(details)
-        except HTTPError as e:
-            if e.code==429:
-                limited=True
+            last_feed[cid] = today.isoformat()
+            checked_feeds += 1
+        except HTTPError as error:
+            if error.code == 429:
+                limited = True
+                next_feed = (next_feed + position + 1) % len(channel_ids)
+                logging.warning('Channel feed rate limited at %s; resuming at %s next pass',
+                                cid, channel_ids[next_feed])
                 break
-            logging.warning('Channel %s: %s',cid,e)
-        except (OSError, ValueError, KeyError, ET.ParseError) as e:
-            logging.warning('Channel %s: %s',cid,e)
-    # Use publication metadata only. Respect service throttling; resume on a later pass.
+            logging.warning('Channel %s: %s', cid, error)
+        except (OSError, ValueError, KeyError, ET.ParseError) as error:
+            logging.warning('Channel %s: %s', cid, error)
     if not limited:
-        ready = (url for url in pending if tried.get(url) != today.isoformat())
-        for url in sorted(ready, key=lambda u: tried.get(u, ''))[:32]:
+        next_feed = (next_feed + 1) % len(channel_ids)
+        review_channels = rotate_channels(channel_ids, next_review)
+        next_review = (next_review + 1) % len(channel_ids)
+        ready = review_order(pending, tried, today.isoformat(), review_channels)
+        for url in islice(ready, 32):
             try:
-                details=watch(url,pending[url][0])
+                details = watch(url, pending[url][0])
                 if details:
                     consider(details)
-                tried[url]=today.isoformat()
-            except HTTPError as e:
-                if e.code==429:break
-                tried[url]=today.isoformat()
-            except (ValueError,KeyError,OSError) as e:
-                logging.warning('Metadata %s: %s',url,e)
-                tried[url]=today.isoformat()
-    publish(channels, rows, counts, pending, today)
+                tried[url] = today.isoformat()
+            except HTTPError as error:
+                if error.code == 429:
+                    logging.warning('Review rate limited at %s; resuming next pass', url)
+                    break
+                tried[url] = today.isoformat()
+            except (ValueError, KeyError, OSError) as error:
+                logging.warning('Metadata %s: %s', url, error)
+                tried[url] = today.isoformat()
+    logging.info('Feeds checked: %s/%s; review candidates pending: %s', checked_feeds, len(channel_ids), len(pending))
+    publish(channels, rows, counts, pending, today, last_feed)
     tmp_state=state_path.with_suffix('.state.tmp')
-    tmp_state.write_text(json.dumps({u:d for u,d in tried.items() if u in pending}))
+    tmp_state.write_text(json.dumps({
+        'reviews': {url: day for url, day in tried.items() if url in pending},
+        'last_feed': last_feed,
+        'next_feed': next_feed,
+        'next_review': next_review,
+    }))
     tmp_state.replace(state_path)
 
 
 if __name__=='__main__':
+    logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
     while True:
         try:
             refresh()

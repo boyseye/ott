@@ -1,8 +1,10 @@
 from datetime import datetime
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 import refresh_registry
 from record_archive import KST
@@ -69,6 +71,43 @@ class RecommendationExtractionTests(unittest.TestCase):
 
             with patch.multiple(refresh_registry, APP=app, SEED=seed, TARGET=target, feed=check_before_feed):
                 refresh_registry.refresh()
+
+
+    def test_review_order_gives_each_channel_a_turn(self):
+        pending = {
+            'a1': ('a', 'first'), 'a2': ('a', 'second'), 'a3': ('a', 'third'),
+            'b1': ('b', 'first'), 'c1': ('c', 'first'),
+        }
+        self.assertEqual(
+            list(refresh_registry.review_order(pending, {'a1': 'day'}, 'day', ['a', 'b', 'c'])),
+            ['a2', 'b1', 'c1', 'a3'],
+        )
+
+    def test_rate_limit_resumes_at_next_channel_and_keeps_coverage(self):
+        with TemporaryDirectory() as directory:
+            app = Path(directory)
+            channels = {'첫 채널': 'a', '둘째 채널': 'b', '셋째 채널': 'c'}
+            (app / 'channels.json').write_text(json.dumps(channels), encoding='utf-8')
+            seed = app / 'recommendations.txt'
+            target = app / 'live.txt'
+            refresh_registry.save(seed, channels, [], {}, datetime.now(KST).date())
+            attempts = []
+
+            def feed(channel_id):
+                attempts.append(channel_id)
+                if channel_id == 'a':
+                    raise HTTPError('https://www.youtube.com/', 429, 'rate limited', None, None)
+                return []
+
+            with patch.multiple(refresh_registry, APP=app, SEED=seed,
+                                PUBLIC_INDEX=app / 'index.txt', TARGET=target, feed=feed):
+                refresh_registry.refresh()
+                refresh_registry.refresh()
+            self.assertEqual(attempts, ['a', 'b', 'c', 'a'])
+            saved = json.loads(target.with_suffix('.state').read_text())
+            self.assertEqual(set(saved['last_feed']), {'b', 'c'})
+            self.assertEqual(saved['next_feed'], 1)
+            self.assertIn('# 피드확인\tb\t', target.read_text())
 
 
 if __name__ == '__main__':

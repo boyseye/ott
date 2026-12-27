@@ -28,6 +28,7 @@ function parseRegistry(text, expectedSources = 31) {
     const fields = line.split('\t');
     if (fields[0] === '# 수집상태') partial = fields[1] === '중간 집계';
     if (fields[0] === '# 확인대기') pending++;
+    if (fields[0] === '# 피드확인' && channels.has(fields[1])) channels.get(fields[1]).lastFeed = fields[2];
     if (fields[0] === '# 검색기간') period = fields.slice(1);
     if (fields[0] === '# 채널') channels.set(fields[1], {name: fields[2], listed: Number(fields[3]), videos: new Set()});
     if (line.startsWith('#') || !line) continue;
@@ -67,6 +68,7 @@ function combineRegistries(base, subtitles) {
       channels.set(id, {
         ...channel,
         listed: Math.max(existing?.listed ?? 0, channel.listed),
+        lastFeed: channel.lastFeed ?? existing?.lastFeed,
         videos: new Set([...(existing?.videos ?? []), ...channel.videos]),
       });
     }

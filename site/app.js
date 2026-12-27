@@ -160,7 +160,8 @@ async function loadRegistry() {
   for (const channel of data.channels.values()) {
     document.querySelector('#channel-counts').append(node('li', channel.name +
       (channel.listed ? ' · 공개 목록 ' + channel.listed + '개' : '') +
-      ' · 추천 확인 영상 ' + channel.videos.size + '개'));
+      ' · 추천 확인 영상 ' + channel.videos.size + '개' +
+      (channel.lastFeed ? ' · 최근 피드 확인 ' + channel.lastFeed : ''));
   }
   render();
 }

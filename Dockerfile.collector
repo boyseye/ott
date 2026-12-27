@@ -1,4 +1,4 @@
 FROM python:3.13-alpine
 WORKDIR /app
-COPY scripts/record_archive.py scripts/refresh_registry.py scripts/video_sources.py scripts/channels.json site/recommendations.txt ./
+COPY scripts/record_archive.py scripts/refresh_registry.py scripts/video_sources.py scripts/channels.json site/recommendations.txt site/public-videos.txt ./
 CMD ["python", "-u", "refresh_registry.py"]
