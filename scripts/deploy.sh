@@ -22,10 +22,10 @@ export OTT_REVISION="$revision"
 docker compose --project-name ott --file "$root/compose.yaml" up -d --no-build --pull never --wait
 actual=$(mktemp)
 trap 'rm -f "$actual"' EXIT
-for origin in "http://127.0.0.1:${OTT_PORT:-8080}" "https://lakeview.ai.kr"; do
+for origin in "http://127.0.0.1:${OTT_PORT:-8080}" "https://ott.lakeview.ai.kr"; do
   for asset in index.html app.js rank.js sources.js style.css; do
     curl --fail --silent --show-error --max-time 10 --retry 3 "$origin/$asset" -o "$actual"
     cmp "$root/site/$asset" "$actual" || { echo "Unexpected release at $origin/$asset" >&2; exit 1; }
   done
 done
-echo "Verified $revision at https://lakeview.ai.kr/"
+echo "Verified $revision at https://ott.lakeview.ai.kr/"
