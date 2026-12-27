@@ -1,10 +1,8 @@
-*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#1d2938;font-family:system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}.wrap{max-width:980px;margin:auto;padding:0 28px}header{border-bottom:1px solid #bac2bf}.mast,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.mast{height:64px}.mast strong{font-size:23px;letter-spacing:-2px}.mast i{font-size:14px;background:#233745;color:#f9cc69;padding:5px 7px;border-radius:4px;font-style:normal}.mast span,.toolbar p{font-size:14px;color:#505e68}button,summary{cursor:pointer;font-family:inherit}button{font-size:15px;color:inherit;background:transparent;border:1px solid #aab4b8;border-radius:30px;padding:10px 18px;font-weight:700}#next{background:#253848;color:white}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2376b5;outline-offset:3px}.toolbar{margin:32px 0 16px}.toolbar h2{font-size:30px;letter-spacing:-.055em;margin:0}.toolbar p{margin:5px 0 0}ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}li{border-top:1px solid #bac2bf;min-width:0}li summary{display:grid;grid-template-columns:36px 1fr 16px;gap:10px;align-items:center;padding:18px 0;min-height:85px}summary::-webkit-details-marker{display:none}.rank{font:italic bold 24px Georgia,serif;color:#45616d}.title{display:block;font-size:18px}.meta{display:block;color:#54616e;font-size:12px;margin-top:4px}.plus{font-size:22px}details[open] .plus{transform:rotate(45deg)}li a{display:block;margin:0 12px 12px 46px;color:#22566b}.method{padding:20px 0 36px;margin-top:24px;border-top:2px solid #283d4b}.method p{max-width:70ch;line-height:1.7}@media(max-width:640px){.wrap{padding:0 16px}.toolbar h2{font-size:24px}}
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#1d2938;font-family:system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}.wrap{max-width:980px;margin:auto;padding:0 28px}.board{padding-bottom:24px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.toolbar p{font-size:14px;color:#505e68}button,summary{cursor:pointer;font-family:inherit}button{font-size:15px;color:inherit;background:transparent;border:1px solid #aab4b8;border-radius:30px;padding:10px 18px;font-weight:700}#next{background:#253848;color:white}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2376b5;outline-offset:3px}.toolbar{margin:16px 0 12px}.toolbar h2{font-size:30px;letter-spacing:-.055em;margin:0}.toolbar p{margin:5px 0 0}ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}li{border-top:1px solid #bac2bf;min-width:0}li summary{display:grid;grid-template-columns:36px 1fr 16px;gap:10px;align-items:center;padding:18px 0;min-height:85px}summary::-webkit-details-marker{display:none}.rank{font:italic bold 24px Georgia,serif;color:#45616d}.title{display:block;font-size:18px}.meta{display:block;color:#54616e;font-size:12px;margin-top:4px}.plus{font-size:22px}details[open] .plus{transform:rotate(45deg)}li a{display:block;margin:0 12px 12px 46px;color:#22566b}@media(max-width:640px){.wrap{padding:0 16px}.toolbar h2{font-size:24px}}
 
 .controls{display:flex;gap:8px;align-items:center;flex-shrink:0}.controls label{font-size:14px}.controls select{border:1px solid #aab4b8;border-radius:8px;padding:9px;color:inherit;background:white;font:inherit}.controls select:focus-visible{outline:3px solid #2376b5;outline-offset:2px}@media(max-width:640px){.toolbar{flex-wrap:wrap}}
 
-#shows a{display:block;padding:.55em 0;color:inherit}#coverage{font-size:.9rem;margin:0 0 1em}#coverage:empty{display:none}
-
-.evidence{margin:-4px 0 14px 46px;color:#485965;font-size:.9rem}.method a{color:#22566b}#channel-counts li{border:0;margin:.35em 0}
+.evidence{margin:-4px 0 14px 46px;color:#485965;font-size:.9rem}
 .watch-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 12px 12px 46px}
 .watch-links a{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:6px 12px;border:1px solid #aab4b8;border-radius:8px;font-weight:700}
 
@@ -17,12 +15,11 @@
 .hero {
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 45%);
+  display: flex;
   align-items: center;
-  min-height: 350px;
-  margin: 26px 0 0;
-  padding: 35px 6%;
+  min-height: 120px;
+  margin: 12px 0 0;
+  padding: 14px 246px 14px 24px;
   overflow: hidden;
   border: 1px solid #33494b;
   border-radius: 12px;
@@ -37,8 +34,8 @@
   text-shadow: 0 2px 22px #132228;
 }
 .hero h1 {
-  margin: 16px 0;
-  font-size: clamp(50px, 7.1vw, 76px);
+  margin: 7px 0 0;
+  font-size: clamp(26px, 5vw, 44px);
   font-weight: 840;
   letter-spacing: -.09em;
   line-height: 1.02;
@@ -47,23 +44,17 @@
 .hero #period {
   min-height: 1.4em;
   color: #ffe0a3;
-  font-size: 14px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   letter-spacing: .04em;
 }
-.hero .hero-description {
-  max-width: 43ch;
-  text-wrap: balance;
-  color: #f2e6cc;
-  font-size: 15px;
-  line-height: 1.6;
-}
 .projector {
-  position: relative;
-  width: min(100%, 390px);
+  position: absolute;
+  top: 12px;
+  right: 88px;
+  width: 145px;
   aspect-ratio: 390 / 260;
-  justify-self: end;
   pointer-events: none;
 }
 .projector > span,
@@ -206,16 +197,11 @@
 @keyframes projector-light { from { opacity: .68; } to { opacity: .9; } }
 
 @media (max-width: 680px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-    padding: 27px 22px 24px;
-    margin-top: 16px;
-  }
-  .hero h1 { font-size: clamp(43px, 11vw, 66px); }
-  .projector { width: min(77%, 325px); margin: 0 6px 0 0; }
-  .projector-beam { width: 118%; }
-  .projector-toggle { right: auto; bottom: 10px; left: 14px; }
+  .hero { min-height: 132px; padding: 12px 108px 12px 12px; }
+  .hero h1 { font-size: clamp(19px, 6vw, 30px); line-height: 1.15; }
+  .hero #period { font-size: 11px; letter-spacing: 0; }
+  .projector { top: 13px; right: 8px; width: 96px; }
+  .projector-toggle { right: 10px; bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .projector-reel, .projector-beam { animation: none; }

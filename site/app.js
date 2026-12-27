@@ -5,7 +5,9 @@ const hero = document.querySelector('.hero');
 const projectorToggle = hero.querySelector('.projector-toggle');
 projectorToggle.onclick = () => {
   const paused = hero.classList.toggle('is-paused');
-  projectorToggle.textContent = paused ? '영사기 재생' : '영사기 멈춤';
+  const action = paused ? '재생' : '멈춤';
+  projectorToggle.textContent = action;
+  projectorToggle.setAttribute('aria-label', '영사기 ' + action);
 };
 let catalog = [];
 const range = document.querySelector('#range');
@@ -96,26 +98,12 @@ function render() {
   if (!cache.has(months)) {
     const rows = catalog.filter(s => s.date >= firstDay && s.date <= today);
     const pool = ranked(rows, null, today, months);
-    const covered = new Set(pool.flatMap(item => item.breakdown.map(m => m.month))).size;
-    const programs = [...new Map(rows.filter(s => s.program).map(s => [s.url,s])).values()]
-      .sort((a,b) => b.date.localeCompare(a.date));
-    cache.set(months, {pool, covered, programs, start: 0});
+    cache.set(months, {pool, start: 0});
   }
   const selection = cache.get(months);
-  const {covered, programs} = selection;
   const query = titleKey(search.value);
   const pool = query ? selection.pool.filter(item => titleKey(item.title).includes(query)) : selection.pool;
   const start = query ? searchStart : selection.start;
-  const monthIndex = day => Number(day.slice(0,4))*12 + Number(day.slice(5,7));
-  const calendarMonths = monthIndex(today) - monthIndex(firstDay) + 1;
-  document.querySelector('#coverage').textContent = range.value === '1' ? '' :
-    '기간에 걸친 달 ' + calendarMonths + '개 중 추천 근거가 있는 달 ' + covered + '개 (첫달·끝달 일부 포함)' +
-    (covered * 2 < calendarMonths ? ' · 절반 미만의 달에서 추천을 확인해 전체 기간의 대표작을 판단하기 어렵습니다.' : '');
-  document.querySelector('#shows').replaceChildren(...programs.map(s => {
-    const a = node('a', s.author + ' · ' + s.date + ' · ' + (s.titles.length ? '추천' : '관련 방송') + ' — ' + s.program);
-    a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
-  }));
-  document.querySelector('#programs').hidden = !programs.length;
   const batch = nextBatch(pool, start);
   document.querySelector('#heading').textContent = query ? '작품 검색 결과' : (start ? '재추천' : '전체 추천');
   list.replaceChildren(...batch.map((item, index) => row(item, index + 1)));
@@ -147,22 +135,8 @@ async function loadRegistry() {
     if (!subtitleResponse.ok) throw Error('HTTP ' + subtitleResponse.status);
     const subtitles = parseRegistry(await subtitleResponse.text(), 33);
     data = combineRegistries(base, subtitles);
-    document.querySelector('#source-method').textContent =
-      '영상 제목·설명·챕터와 한국어 자막에서 확인한 추천을 함께 집계합니다. 같은 영상의 같은 작품은 한 건으로 셉니다. 시청처는 확인일의 한국 기준입니다.';
   }
   catalog = data.records;
-  const dates = catalog.map(row => row.date).sort();
-  const represented = [...data.channels.values()].filter(c => c.videos.size).length;
-  document.querySelector('#data-info').textContent = (data.partial ? '20년치 자막 수집 중 · 중간 집계 · ' : '') + '검색 ' + data.period.join(' ~ ') +
-    ' · 확인 기록 ' + dates[0] + ' ~ ' + dates[dates.length-1] + ' · ' +
-    represented + '/' + data.channels.size + '개 출처에서 영상별 작품 추천 ' + data.total + '건' +
-    ' · 확인 대기 영상 ' + data.pending + '개';
-  for (const channel of data.channels.values()) {
-    const listing = channel.listed ? ' · 공개 목록 ' + channel.listed + '개' : '';
-    const lastFeed = channel.lastFeed ? ' · 최근 피드 확인 ' + channel.lastFeed : '';
-    const count = ' · 추천 확인 영상 ' + channel.videos.size + '개';
-    document.querySelector('#channel-counts').append(node('li', channel.name + listing + count + lastFeed));
-  }
   render();
 }
 loadRegistry().catch(() => {
