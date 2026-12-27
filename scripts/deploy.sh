@@ -24,7 +24,7 @@ actual=$(mktemp)
 trap 'rm -f "$actual"' EXIT
 for origin in "http://127.0.0.1:${OTT_PORT:-8080}" "https://ott.lakeview.ai.kr"; do
   for asset in index.html app.js rank.js sources.js style.css; do
-    curl --fail --silent --show-error --max-time 10 --retry 3 "$origin/$asset" -o "$actual"
+    curl --fail --silent --show-error --max-time 10 --retry 3 "$origin/$asset?release=$revision" -o "$actual"
     cmp "$root/site/$asset" "$actual" || { echo "Unexpected release at $origin/$asset" >&2; exit 1; }
   done
 done
