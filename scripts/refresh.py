@@ -82,6 +82,79 @@ def articles(domain, query, provider, author, cutoff):
                    url=post["link"], date=post["date"][:10])
 
 
+REVIEW_CHANNELS = {
+    "김시선": "UC79hJz6y1EEiIkwfHOuWC4w",
+    "고몽": "UCpcft4FJXgUjnxWoQYsl7Ug",
+    "B tv 이동진의 파이아키아": "UCuKKkBSGK4e9fuaquWXorJg",
+}
+EDITORIAL_FEEDS = {
+    "정주행": "https://jeongjuhaeng.kr/feed/",
+    "인포픽": "https://info-pick.kr/feed/?" + urlencode({"s": "영화 추천"}),
+    "인포맨스": "https://infomans.com/feed/?" + urlencode({"s": "추천작"}),
+    "김시선": "https://rss.blog.naver.com/kimsiseon.xml",
+}
+PICKS = re.compile(r"추천|정주행|몰아보기|필람|꼭 봐|올해의 영화|최고의 영화|명작|강추|인생작|개미쳤|연기 미침")
+EXCLUDE = re.compile(r"비추천|추천하지 않|추천하지않|공개 예정|개봉 예정")
+
+
+def match_picks(headline, body, catalog):
+    if not PICKS.search(headline) or EXCLUDE.search(headline):
+        return {}
+    matches = {}
+    for provider, works in catalog.items():
+        found = []
+        for title, pattern in works:
+            if pattern.search(headline) or (body and pattern.search(body)):
+                found.append(title)
+        if found:
+            matches[provider] = found
+    return matches
+
+
+def compile_catalog(sources):
+    titles = {}
+    for source in sources:
+        titles.setdefault(source["provider"], set()).update(source["titles"])
+    catalog = {}
+    for provider, names in titles.items():
+        works = []
+        for name in names:
+            # Allow typographic differences in season numbers, but never match the base film to a sequel.
+            words = re.findall(r"\d+|[^\s\d]+", name)
+            expression = r"\s*".join(map(re.escape, words))
+            pattern = re.compile(r"(?<![\w])" + expression + r"(?![\w]|\s*[:：]|\s*(?:시즌|파트|\d))", re.I)
+            works.append((name, pattern))
+        catalog[provider] = works
+    return catalog
+
+
+def review_videos(author, channel, catalog):
+    root = ET.fromstring(fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + channel))
+    for entry in root.findall("{*}entry"):
+        headline = entry.findtext("{*}title", "")
+        # A quoted title may be followed by its season outside the quotation marks.
+        headline = re.sub(r"[≫⟫》\]’']\s*,?\s*(시즌\s*\d+)", r" \1", headline)
+        date = datetime.fromisoformat(entry.findtext("{*}published").replace("Z", "+00:00"))
+        for provider, titles in match_picks(headline, "", catalog).items():
+            yield dict(provider=provider, author=author, date=date.astimezone(KST).date().isoformat(),
+                       url=entry.find("{*}link").attrib["href"], titles=titles)
+
+
+def editorial_picks(author, url, catalog):
+    root = ET.fromstring(fetch(url))
+    for item in root.findall(".//item"):
+        headline = html.unescape(item.findtext("title", ""))
+        # Read editorial headings only; paragraphs may mention works merely for comparison.
+        headings = re.findall(r"<h[234]\b[^>]*>(.*?)</h[234]>", item.findtext("{*}encoded", ""), re.S | re.I)
+        body = "\n".join(html.unescape(re.sub("<[^>]+>", " ", h)) for h in headings)
+        publisher = author or item.findtext("source", "").strip()
+        if not publisher:
+            continue
+        for provider, titles in match_picks(headline, body, catalog).items():
+            yield dict(provider=provider, author=publisher, titles=titles, url=item.findtext("link"),
+                       date=parsedate_to_datetime(item.findtext("pubDate")).astimezone(KST).date().isoformat())
+
+
 def refresh():
     today = datetime.now(KST).date()
     cutoff = (today - timedelta(days=29)).isoformat()
@@ -89,6 +162,16 @@ def refresh():
     records = {(s["provider"], s["url"]): s for s in saved if s["date"] >= cutoff}
     feeds = [youtube(), coupang(), tving(),
              articles("gflix.kr", "디즈니플러스 영화 추천", "디즈니+", "지플릭스", cutoff)]
+    seed_path = Path(__file__).resolve().parent / "sources.js"
+    if not seed_path.exists():
+        seed_path = Path(__file__).resolve().parents[1] / "site" / "sources.js"
+    seed = json.loads(seed_path.read_text()[len("const sources = "):].strip().rstrip(";"))
+    catalog = compile_catalog(seed + list(records.values()))
+    feeds.extend(review_videos(author, channel, catalog) for author, channel in REVIEW_CHANNELS.items())
+    feeds.extend(editorial_picks(author, url, catalog) for author, url in EDITORIAL_FEEDS.items())
+    for provider in catalog:
+        query = urlencode({"q": provider + " 추천작 OR 영화추천 OR 정주행 when:30d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"})
+        feeds.append(editorial_picks(None, "https://news.google.com/rss/search?" + query, {provider: catalog[provider]}))
     for feed in feeds:
         try:
             for s in feed:

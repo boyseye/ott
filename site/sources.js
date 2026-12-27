@@ -292,5 +292,99 @@ const sources = [
     "titles": [
       "만약에 우리"
     ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "author": "김시선",
+    "date": "2026-12-26",
+    "url": "https://www.youtube.com/watch?v=m8KeZma6yp4",
+    "titles": [
+      "가족계획 시즌 2"
+    ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "author": "김시선",
+    "date": "2026-12-23",
+    "url": "https://www.youtube.com/watch?v=1kurYW2fsig",
+    "titles": [
+      "신의 구슬"
+    ]
+  },
+  {
+    "provider": "넷플릭스",
+    "author": "김시선",
+    "date": "2026-12-15",
+    "url": "https://www.youtube.com/watch?v=F2KG1K8It38",
+    "titles": [
+      "기프트"
+    ]
+  },
+  {
+    "provider": "티빙",
+    "author": "김시선",
+    "date": "2026-12-15",
+    "url": "https://www.youtube.com/watch?v=F2KG1K8It38",
+    "titles": [
+      "기프트"
+    ]
+  },
+  {
+    "provider": "넷플릭스",
+    "author": "김시선",
+    "date": "2026-12-15",
+    "url": "https://www.youtube.com/watch?v=0ezh6paaru8",
+    "titles": [
+      "천천히 강렬하게"
+    ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "author": "김시선",
+    "date": "2026-12-09",
+    "url": "https://www.youtube.com/watch?v=5TvaTPPwoQE",
+    "titles": [
+      "신의 구슬"
+    ]
+  },
+  {
+    "provider": "넷플릭스",
+    "author": "김시선",
+    "date": "2026-12-08",
+    "url": "https://www.youtube.com/watch?v=DpS-e0QQx5E",
+    "titles": [
+      "기프트"
+    ]
+  },
+  {
+    "provider": "티빙",
+    "author": "김시선",
+    "date": "2026-12-08",
+    "url": "https://www.youtube.com/watch?v=DpS-e0QQx5E",
+    "titles": [
+      "기프트"
+    ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "author": "고몽",
+    "date": "2026-12-23",
+    "url": "https://www.youtube.com/watch?v=C7I42ay7lTQ",
+    "titles": [
+      "신의 구슬"
+    ]
+  },
+  {
+    "provider": "넷플릭스",
+    "author": "하퍼스 바자",
+    "date": "2026-12-17",
+    "url": "https://www.harpersbazaar.co.kr/article/1914950",
+    "titles": [
+      "배드 데이",
+      "오만과 편견",
+      "천천히 강렬하게",
+      "타인의 이름으로",
+      "기프트"
+    ]
   }
 ];

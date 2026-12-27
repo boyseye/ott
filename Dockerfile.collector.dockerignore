@@ -1,3 +1,5 @@
 *
 !scripts
 !scripts/refresh.py
+!site
+!site/sources.js
