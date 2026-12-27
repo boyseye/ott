@@ -34,6 +34,21 @@ def youtube():
                    url=entry.find("{*}link").attrib["href"])
 
 
+def coupang():
+    feed = ET.fromstring(fetch("https://www.youtube.com/feeds/videos.xml?channel_id=UCjn-VbcIkAeXQKCmLJV8YwQ"))
+    for entry in feed.findall("{*}entry"):
+        headline = entry.findtext("{*}title", "")
+        match = re.search(r"['‘’]([^'‘’]{1,80})['‘’](?:\s*시즌\s*(\d+))?(?:\s+\d+화 하이라이트)?\s*$", headline)
+        if not match:
+            continue
+        title = match[1].strip()
+        if match[2]:
+            title += " 시즌 " + match[2]
+        published = datetime.fromisoformat(entry.findtext("{*}published").replace("Z", "+00:00"))
+        yield dict(provider="쿠팡플레이", author="쿠팡플레이 공식 유튜브", titles=[title],
+                   date=published.astimezone(KST).date().isoformat(), url=entry.find("{*}link").attrib["href"])
+
+
 def tving():
     url = "https://cjnews.cj.net/feed/?" + urlencode({"s": "티빙 위클리 픽"})
     feed = ET.fromstring(fetch(url))
@@ -72,7 +87,7 @@ def refresh():
     cutoff = (today - timedelta(days=29)).isoformat()
     saved = json.loads(TARGET.read_text()[len(PREFIX):].strip().rstrip(";")) if TARGET.exists() else []
     records = {(s["provider"], s["url"]): s for s in saved if s["date"] >= cutoff}
-    feeds = [youtube(), tving(),
+    feeds = [youtube(), coupang(), tving(),
              articles("gflix.kr", "디즈니플러스 영화 추천", "디즈니+", "지플릭스", cutoff)]
     for feed in feeds:
         try:

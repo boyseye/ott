@@ -212,5 +212,85 @@ const sources = [
       "취사병 전설이 되다",
       "미트 페어런츠 4"
     ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "date": "2026-12-04",
+    "author": "한스경제",
+    "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=890261",
+    "titles": [
+      "스마일 클리닉",
+      "저스트 메이크업 시즌 2",
+      "신의 구슬",
+      "오디세이",
+      "하트 오브 비스트",
+      "수능, 출제의 비밀",
+      "워런 버핏이 된다는 것",
+      "투 빅 투 페일"
+    ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "date": "2026-12-08",
+    "author": "정주행",
+    "url": "https://jeongjuhaeng.kr/coupang-play-december-2026-new-releases/",
+    "titles": [
+      "스마일 클리닉",
+      "저스트 메이크업 시즌 2",
+      "신의 구슬",
+      "가족계획 시즌 2"
+    ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "date": "2026-12-10",
+    "author": "bnt뉴스",
+    "url": "https://www.bntnews.co.kr/article/view/bnt202612100221",
+    "titles": [
+      "스마일 클리닉",
+      "저스트 메이크업 시즌 2",
+      "길디드 에이지 시즌 4",
+      "젠틀맨 잭 시즌 2",
+      "듄: 프로퍼시",
+      "듄",
+      "듄: 파트 2",
+      "어벤져스: 엔드게임",
+      "아이언맨 3"
+    ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "date": "2026-12-23",
+    "author": "bnt뉴스",
+    "url": "https://www.bntnews.co.kr/article/view/bnt202612230224",
+    "titles": [
+      "해리 포터와 마법사의 돌 (HBO 시리즈)",
+      "가족계획 시즌 2",
+      "저스트 메이크업 시즌 2",
+      "스마일 클리닉",
+      "신의 구슬",
+      "찰리와 초콜릿 공장",
+      "폴라 익스프레스",
+      "위키드: 포 굿",
+      "반지의 제왕: 반지 원정대"
+    ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "date": "2026-12-22",
+    "author": "지플릭스",
+    "url": "https://gflix.kr/?p=49027",
+    "titles": [
+      "이터널 선샤인"
+    ]
+  },
+  {
+    "provider": "쿠팡플레이",
+    "date": "2026-12-18",
+    "author": "뉴닉",
+    "url": "https://newneek.co/@gosum_beat/article/49652",
+    "titles": [
+      "만약에 우리"
+    ]
   }
 ];
