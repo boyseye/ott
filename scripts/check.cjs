@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const context = vm.createContext({});
+const context = vm.createContext({URL});
 for (const file of ['sources','rank']) vm.runInContext(fs.readFileSync('site/' + file + '.js','utf8'),context);
 const { sources, ranked, nextBatch } = vm.runInContext('({sources, ranked, nextBatch})',context);
 for (const source of sources) {
@@ -43,3 +43,20 @@ for (const months of [1,2,6,12,36,60]) {
   assert.equal(item.votes,months === 1 ? 1 : 2);
   assert.equal(item.count,1);
 }
+
+// A crowded launch month, a quiet historical month, and repeated independent support.
+const article = (author, date, titles, id) => ({provider:'N', author, date, titles, url:'https://example.org/'+id});
+const sample = Array.from({length:10}, (_,i) => article('press'+i,'2026-12-03',[i<5?'launch':'other'],i));
+sample.push(article('critic','2026-11-01',['steady'],'a'), article('critic','2026-12-01',['steady'],'b'),
+  article('press0','2026-12-05',['steady'],'c'), article('critic','2026-12-08',['steady'],'b?utm_source=x'),
+  article('넷플릭스 코리아','2026-12-04',['promo'],'official'), article('unrelated','2026-12-01',[],'review'));
+for (const months of [2,6,12,36,60]) {
+  const result = ranked(sample,'N','2026-12-27',months);
+  assert.equal(result[0].title,'steady');
+  assert.equal(result[0].votes,3);
+  assert.equal(result[0].refs.length,3);
+  assert.ok(Math.abs(result[0].score - (1/3+2/13)) < 1e-10);
+  assert.ok(!result.some(x=>x.title==='promo'));
+  assert.deepEqual(result.map(x=>x.title),ranked([...sample].reverse(),'N','2026-12-27',months).map(x=>x.title));
+}
+assert.ok(ranked(sample,'N','2026-12-27',1).some(x=>x.title==='promo'));

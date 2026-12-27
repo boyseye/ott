@@ -9,6 +9,7 @@ from threading import Event
 from urllib.error import HTTPError
 import xml.etree.ElementTree as ET
 from urllib.parse import urlencode
+from magazine_archive import MAGAZINES, magazine_month
 from video_sources import classify, recommendations, POSITIVE, NEGATIVE, PLATFORMS
 
 KOREA = timezone(timedelta(hours=9))
@@ -82,20 +83,34 @@ def sample_months(today, fetch, catalog, checkpoint=None, baseline=None):
         key = f"{provider}/{start:%Y-%m}"
         entry = previous.get(key, initialized.get(key, {}))
         state[key] = entry
-        if entry.get("from", "9999") <= start.isoformat() and entry.get("through", "") >= (end if end < today else end - timedelta(days=6)).isoformat():
+        if entry.get("archive_version") == 1 and entry.get("from", "9999") <= start.isoformat() and entry.get("through", "") >= (end if end < today else end - timedelta(days=6)).isoformat():
             continue
         if entry.get("attempt") == today.isoformat():
             continue
         pending.append((entry.get("attempt",""), sha256(key.encode()).hexdigest(), key, job))
     # Spread each small batch across years and platforms. Untouched windows take priority.
+    editorial_cache = {}
+    blocked_magazines = set()
     for _, _, key, job in sorted(pending)[:6]:
-        if paused.is_set() and video_paused.is_set():
-            break
         _, start, end = job
         rows, success = collect_window(job, fetch, catalog, paused, video_paused)
+        for author, domain in MAGAZINES.items():
+            cache_key = (domain, start, end)
+            if domain in blocked_magazines:
+                success = False
+                continue
+            try:
+                if cache_key not in editorial_cache:
+                    editorial_cache[cache_key] = magazine_month((author, domain, start, end), fetch)
+                rows.extend(row for row in editorial_cache[cache_key] if row["provider"] == job[0])
+            except Exception as exc:
+                success = False
+                if isinstance(exc, HTTPError) and exc.code == 429:
+                    blocked_magazines.add(domain)
+                logging.warning("Editorial archive %s %s: %s", domain, start, exc)
         entry = state[key]
         merged = {r["url"]: r for r in entry.get("rows", []) + rows}
-        state[key] = {"attempt": today.isoformat(), "from": start.isoformat(),
+        state[key] = {"archive_version": 1 if success else 0, "attempt": today.isoformat(), "from": start.isoformat(),
                       "through": end.isoformat() if success else entry.get("through",""),
                       "rows": list(merged.values())}
     if checkpoint:

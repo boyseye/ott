@@ -5,7 +5,9 @@ import html
 import re
 from urllib.parse import urlencode
 
-from month_sample import KOREA
+from datetime import timedelta, timezone
+
+KOREA = timezone(timedelta(hours=9))
 from video_sources import PLATFORMS, NEGATIVE
 
 MAGAZINES = {"더블유 코리아": "www.wkorea.com", "지큐 코리아": "www.gqkorea.co.kr"}
