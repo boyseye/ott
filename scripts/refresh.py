@@ -6,6 +6,7 @@ import os
 import re
 import time
 import urllib.request
+from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -33,6 +34,21 @@ def youtube():
                    url=entry.find("{*}link").attrib["href"])
 
 
+def tving():
+    url = "https://cjnews.cj.net/feed/?" + urlencode({"s": "티빙 위클리 픽"})
+    feed = ET.fromstring(fetch(url))
+    for item in feed.findall(".//item"):
+        if "티빙 위클리 픽" not in item.findtext("title", ""):
+            continue
+        headings = re.findall(r"<h[234]\b[^>]*>(.*?)</h[234]>", item.findtext("{*}encoded", ""), re.S | re.I)
+        titles = []
+        for heading in headings:
+            label = html.unescape(re.sub("<[^>]+>", "", heading))
+            titles.extend(re.findall(r"<([^<>]{1,90})>", label))
+        yield dict(provider="티빙", author="CJ 뉴스룸", titles=titles,
+                   url=item.findtext("link"), date=parsedate_to_datetime(item.findtext("pubDate")).astimezone(KST).date().isoformat())
+
+
 def articles(domain, query, provider, author, cutoff):
     params = urlencode(dict(search=query, after=cutoff + "T00:00:00", per_page=50))
     for post in json.loads(fetch(f"https://{domain}/wp-json/wp/v2/posts?{params}")):
@@ -44,12 +60,9 @@ def articles(domain, query, provider, author, cutoff):
         titles = []
         for heading in headings:
             heading = html.unescape(re.sub("<[^>]+>", "", heading)).strip()
-            if domain == "cjnews.cj.net":
-                titles.extend(re.findall(r"<([^<>]{1,90})>", heading))
-            else:
-                numbered = re.fullmatch(r"\d{1,2}[.)]\s+(.{1,80})", heading)
-                if numbered:
-                    titles.append(numbered[1])
+            numbered = re.fullmatch(r"\d{1,2}[.)]\s+(.{1,80})", heading)
+            if numbered:
+                titles.append(numbered[1])
         yield dict(provider=provider, author=author, titles=titles,
                    url=post["link"], date=post["date"][:10])
 
@@ -59,7 +72,7 @@ def refresh():
     cutoff = (today - timedelta(days=29)).isoformat()
     saved = json.loads(TARGET.read_text()[len(PREFIX):].strip().rstrip(";")) if TARGET.exists() else []
     records = {(s["provider"], s["url"]): s for s in saved if s["date"] >= cutoff}
-    feeds = [youtube(), articles("cjnews.cj.net", "티빙 위클리 픽", "티빙", "CJ 뉴스룸", cutoff),
+    feeds = [youtube(), tving(),
              articles("gflix.kr", "디즈니플러스 영화 추천", "디즈니+", "지플릭스", cutoff)]
     for feed in feeds:
         try:
