@@ -1,6 +1,12 @@
 const list = document.querySelector('#list');
 const next = document.querySelector('#next');
 const status = document.querySelector('#status');
+const hero = document.querySelector('.hero');
+const projectorToggle = hero.querySelector('.projector-toggle');
+projectorToggle.onclick = () => {
+  const paused = hero.classList.toggle('is-paused');
+  projectorToggle.textContent = paused ? '영사기 재생' : '영사기 멈춤';
+};
 let catalog = [];
 const range = document.querySelector('#range');
 const search = document.querySelector('#title-search');
