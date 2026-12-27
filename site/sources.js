@@ -449,5 +449,75 @@ const sources = [
     "titles": [
       "스펜서"
     ]
+  },
+  {
+    "provider": "넷플릭스",
+    "author": "매불쇼 · 시네마지옥",
+    "date": "2026-12-24",
+    "titles": [
+      "천천히 강렬하게"
+    ],
+    "program": "홍석천이 사랑에 빠진 드라마! '천천히 강렬하게' [1224]",
+    "reviewed": [
+      "천천히 강렬하게"
+    ],
+    "url": "https://www.youtube.com/watch?v=DPC7p9r3e0s"
+  },
+  {
+    "provider": "넷플릭스",
+    "author": "라이너의 컬쳐쇼크",
+    "date": "2026-10-03",
+    "titles": [
+      "가능한 사랑"
+    ],
+    "program": "올해 최고의 영화!? 이 작품이 압도적인 걸작인 이유: 가능한 사랑 리뷰",
+    "reviewed": [
+      "가능한 사랑"
+    ],
+    "url": "https://www.youtube.com/watch?v=kU6iq-_iaPE"
+  },
+  {
+    "provider": "넷플릭스",
+    "author": "거의없다",
+    "date": "2026-11-08",
+    "titles": [],
+    "program": "이해하지 못하고 욕망하는데 사랑은 [가능]한 것인가 | 넷플릭스 가능한 사랑(Possible Love, 2026)",
+    "reviewed": [
+      "가능한 사랑"
+    ],
+    "url": "https://www.youtube.com/watch?v=EaLxsmesrBE"
+  },
+  {
+    "provider": "쿠팡플레이",
+    "author": "지무비",
+    "date": "2026-12-26",
+    "titles": [],
+    "program": "드라마 역사상 최고 수위로, 공개하자마자 역대 1위 기록 싸그리 갈아치우고 있는 ≪가족계획2≫ 3-4화 떴다..",
+    "reviewed": [
+      "가족계획 시즌 2"
+    ],
+    "url": "https://www.youtube.com/watch?v=w6j4JzH5QII"
+  },
+  {
+    "provider": "쿠팡플레이",
+    "author": "OTT 마스터 리오",
+    "date": "2026-11-08",
+    "titles": [
+      "왕과 사는 남자"
+    ],
+    "program": "[쿠팡플레이 영화 추천] 인생 영화 추천! [왕과 사는 남자] 외 4편!",
+    "reviewed": [
+      "왕과 사는 남자"
+    ],
+    "url": "https://www.youtube.com/watch?v=bqcO3foJRwo"
+  },
+  {
+    "provider": "쿠팡플레이",
+    "author": "장르가 머니?",
+    "date": "2025-11-22",
+    "titles": [],
+    "program": "쿠팡플레이 띵작 뜨~끈하게 낋여왔어요 | 생달할많 EP.17",
+    "reviewed": [],
+    "url": "https://www.youtube.com/watch?v=Ny_HVfWDtAY"
   }
 ];

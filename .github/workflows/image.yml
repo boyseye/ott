@@ -22,11 +22,11 @@ jobs:
       - name: Check served files
         run: |
           docker run -d -p 127.0.0.1:18086:80 "ott-web:$GITHUB_SHA"
-          for file in index.html rank.js app.js style.css sources.js live/sources.js; do
+          for file in index.html archive.js rank.js app.js style.css sources.js live/sources.js; do
             curl --retry 8 --retry-all-errors -fsS "http://127.0.0.1:18086/$file" -o /tmp/asset
             cmp "site/$file" /tmp/asset
           done
-          docker run --rm "ott-collector:$GITHUB_SHA" python -m py_compile refresh.py
+          docker run --rm "ott-collector:$GITHUB_SHA" python -c "import refresh"
       - name: Export tested images
         run: docker save "ott-web:$GITHUB_SHA" "ott-collector:$GITHUB_SHA" | gzip -1 > ott-images.tar.gz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

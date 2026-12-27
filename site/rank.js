@@ -23,8 +23,11 @@ function ranked(sources, provider, today, months = 1) {
   }
   return Array.from(titles, ([title, urls]) => {
     const refs = [...urls.values()].sort((a, b) => b.date.localeCompare(a.date));
-    return {title, refs, count: new Set(refs.map(ref => ref.author)).size};
-  }).sort((a,b) => b.count - a.count || b.refs[0].date.localeCompare(a.refs[0].date)
+    const count = new Set(refs.map(ref => ref.author)).size;
+    const activeMonths = new Set(refs.map(ref => ref.date.slice(0,7))).size;
+    const votes = months === 1 ? count : new Set(refs.map(ref => ref.date.slice(0,7) + '/' + ref.author)).size;
+    return {title, refs, count, activeMonths, votes};
+  }).sort((a,b) => b.votes - a.votes || (months > 1 && b.activeMonths - a.activeMonths) || b.count - a.count || b.refs[0].date.localeCompare(a.refs[0].date)
     || a.title.localeCompare(b.title, 'ko'));
 }
 

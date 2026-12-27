@@ -1,5 +1,7 @@
 """Collect explicitly identified works from Korean editorial features."""
+from month_sample import sample_months
 import html
+from video_sources import recommendations, search_queries, SHOWS, records as video_records
 import json
 import logging
 import os
@@ -128,6 +130,15 @@ def compile_catalog(sources):
     return catalog
 
 
+def review_series(author, channel, catalog):
+    root = ET.fromstring(fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + channel))
+    for entry in root.findall("{*}entry"):
+        stamp = datetime.fromisoformat(entry.findtext("{*}published").replace("Z", "+00:00"))
+        details = dict(title=entry.findtext("{*}title", ""), shortDescription=entry.findtext(".//{*}description", ""),
+                       channelId=channel, author=author)
+        yield from video_records(entry.findtext("{*}videoId"), details, stamp.astimezone(KST).date().isoformat(), catalog)
+
+
 def review_videos(author, channel, catalog):
     root = ET.fromstring(fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + channel))
     for entry in root.findall("{*}entry"):
@@ -167,17 +178,22 @@ def refresh():
     if not seed_path.exists():
         seed_path = Path(__file__).resolve().parents[1] / "site" / "sources.js"
     seed = json.loads(seed_path.read_text()[len("const sources = "):].strip().rstrip(";"))
-    catalog = compile_catalog(seed + list(records.values()))
+    archive = json.loads(seed_path.with_name("archive.js").read_text().removeprefix("const archivedSources = ").strip().rstrip(";"))
+    catalog = compile_catalog(seed + archive + list(records.values()))
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
     feeds.extend(review_videos(author, channel, catalog) for author, channel in REVIEW_CHANNELS.items())
     feeds.extend(editorial_picks(author, url, catalog) for author, url in EDITORIAL_FEEDS.items())
     for provider in catalog:
         query = urlencode({"q": provider + " 추천작 OR 영화추천 OR 정주행 when:30d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"})
         feeds.append(editorial_picks(None, "https://news.google.com/rss/search?" + query, {provider: catalog[provider]}))
+    feeds.extend(review_series(author, channel, catalog) for channel, author in SHOWS.items())
+    feeds.append(recommendations(fetch, catalog, lambda stamp: datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(KST).date().isoformat(), search_queries(catalog)))
+    feeds.append(lambda: sample_months(today, fetch, catalog, TARGET.with_name("monthly-state.json")))
     for feed in feeds:
         try:
-            for s in feed:
+            for s in (feed() if callable(feed) else feed):
                 s["titles"] = list(dict.fromkeys(t.strip() for t in s["titles"] if t.strip()))
-                if s["titles"] and archive_cutoff < s["date"] <= today.isoformat() and urlparse(s["url"]).scheme == "https":
+                if (s["titles"] or s.get("program")) and archive_cutoff < s["date"] <= today.isoformat() and urlparse(s["url"]).scheme == "https":
                     records[(s["provider"], s["url"])] = s
         except Exception:
             logging.exception("Source refresh failed")

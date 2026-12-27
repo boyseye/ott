@@ -33,3 +33,9 @@ for (const months of [1,2,6,12,36,60]) {
   const refs = [previous, begin, '2026-12-27', '2026-12-28'].map(date => ({...source,date,url:'https://example.org/'+date}));
   assert.deepEqual(Array.from(ranked(refs,source.provider,'2026-12-27',months)[0].refs,s=>s.date),['2026-12-27',begin]);
 }
+const repeated = ['2026-11-29','2026-12-11','2026-12-23'].map(date => ({...source,date,url:'https://example.org/'+date}));
+for (const months of [1,2,6,12,36,60]) {
+  const [item] = ranked([...repeated,{...source,titles:[],reviewed:['A']}],source.provider,'2026-12-27',months);
+  assert.equal(item.votes,months === 1 ? 1 : 2);
+  assert.equal(item.count,1);
+}
