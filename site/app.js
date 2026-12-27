@@ -2,7 +2,8 @@ const list = document.querySelector('#list');
 const next = document.querySelector('#next');
 const status = document.querySelector('#status');
 let catalog = [];
-let provider = '넷플릭스';
+const allRecommendations = '전체 추천';
+let provider = null;
 const range = document.querySelector('#range');
 range.onchange = render;
 const cache = new Map();
@@ -22,6 +23,10 @@ function row(item, rank) {
   const label = document.createElement('span');
 
   label.append(node('strong', item.title, 'title'), node('span', (range.value === '1' ? '추천 채널 ' + item.count + '곳' : '보정점수 ' + item.score.toFixed(2) + ' · 월별 추천 ' + item.votes + '표 · ' + item.activeMonths + '개 달 · 채널 ' + item.count + '곳'), 'meta'));
+  if (provider === null) {
+    const services = [...new Set(item.refs.flatMap(ref => ref.providers))].filter(service => service !== '시청처 미확인');
+    label.append(node('span', services.join(' · ') || '시청처 미확인', 'meta'));
+  }
   const plus = node('span', '+', 'plus');
   plus.setAttribute('aria-hidden','true');
   summary.append(node('span', String(rank).padStart(2,'0'), 'rank'), label, plus);
@@ -53,7 +58,7 @@ function render() {
   document.querySelector('#period').textContent = firstDay.replaceAll('-', '.') + ' — ' + today.replaceAll('-', '.');
   const key = provider + '/' + range.value;
   if (!cache.has(key)) {
-    const rows = catalog.filter(s => s.provider === provider && s.date >= firstDay && s.date <= today);
+    const rows = catalog.filter(s => (provider === null || s.provider === provider) && s.date >= firstDay && s.date <= today);
     const pool = ranked(rows, provider, today, Number(range.value));
     const covered = new Set(pool.flatMap(item => item.breakdown.map(m => m.month))).size;
     const programs = [...new Map(rows.filter(s => s.program).map(s => [s.url,s])).values()]
@@ -73,13 +78,13 @@ function render() {
   }));
   document.querySelector('#programs').hidden = !programs.length;
   const batch = nextBatch(pool, start);
-  document.querySelector('#heading').textContent = provider + (start ? ' 재추천' : ' 추천 순위');
+  document.querySelector('#heading').textContent = (provider ?? allRecommendations) + (start ? ' 재추천' : ' 순위');
   list.replaceChildren(...batch.map((item, index) => row(item, index + 1)));
   const remaining = pool.length - start - batch.length;
   next.disabled = remaining === 0;
   status.textContent = pool.length
     ? '확인된 추천 ' + pool.length + '편 중 ' + (start + 1) + '–' + (start + batch.length) + '번째 작품 표시'
-    : '선택한 기간과 OTT에 확인된 추천이 없습니다.';
+    : '선택한 조건에서 확인된 추천이 없습니다.';
   status.textContent += remaining
     ? ' · 재추천 가능 ' + remaining + '편'
     : ' · 재추천할 작품이 더 없습니다.';
@@ -89,7 +94,7 @@ function render() {
       render();
     }
   };
-  for (const tab of document.querySelector('#providers').children) tab.setAttribute('aria-pressed', String(tab.textContent === provider));
+  for (const tab of document.querySelector('#providers').children) tab.setAttribute('aria-pressed', String(tab.textContent === (provider ?? allRecommendations)));
 }
 async function loadRegistry() {
   let response = await fetch('subtitle-recommendations.txt', {cache:'no-store'});
@@ -110,9 +115,9 @@ async function loadRegistry() {
   catalog = data.records;
   const main = ['넷플릭스','디즈니+','티빙','쿠팡플레이'];
   const others = [...new Set(catalog.map(r => r.provider))].filter(p => !main.includes(p) && p !== '시청처 미확인').sort();
-  const providers = [...main, ...others, '시청처 미확인'];
+  const providers = [null, ...main, ...others, '시청처 미확인'];
   for (const name of providers) {
-    const tab = node('button',name);
+    const tab = node('button', name ?? allRecommendations);
     tab.onclick = () => { provider = name; render(); };
     document.querySelector('#providers').append(tab);
   }

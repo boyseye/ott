@@ -26,8 +26,9 @@ function parseRegistry(text, expectedSources = 31) {
     if (seen.has(key)) throw Error('TXT 추천 기록 중복');
     seen.add(key);
     channel.videos.add(url);
-    for (const provider of services.split('|')) {
-      records.push({date, author, titles:[title], provider, url, evidence, guide, checked, program:title});
+    const providers = services.split('|');
+    for (const provider of providers) {
+      records.push({date, author, titles:[title], provider, providers, url, evidence, guide, checked, program:title});
     }
   }
   if (!header || !period || channels.size !== expectedSources) throw Error('TXT 출처 목록 오류');

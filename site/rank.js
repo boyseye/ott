@@ -34,7 +34,7 @@ function ranked(sources, provider, today, months = 1) {
   const titles = new Map();
   const monthlyPublishers = new Map();
   for (const source of sources) {
-    if (source.provider !== provider || source.date < cutoff || source.date > today) continue;
+    if ((provider !== null && source.provider !== provider) || source.date < cutoff || source.date > today) continue;
     if (months > 1 && officialPublishers.has(source.author)) continue;
     for (const title of source.titles) {
       if (!titles.has(title)) titles.set(title, new Map());

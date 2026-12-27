@@ -60,6 +60,17 @@ for (const months of [2,6,12,36,60]) {
   assert.deepEqual(result.map(x=>x.title),ranked([...sample].reverse(),'N','2026-12-27',months).map(x=>x.title));
 }
 assert.ok(ranked(sample,'N','2026-12-27',1).some(x=>x.title==='promo'));
+const sameVideo = article('critic','2026-12-01',['shared'],'shared');
+const unknown = {...article('critic','2026-12-02',['unknown'],'unknown'),provider:'시청처 미확인'};
+const multipleProviders = [sameVideo,{...sameVideo,provider:'Other'},unknown];
+for (const months of [1,2]) {
+  const combined = ranked(multipleProviders,null,'2026-12-27',months);
+  assert.equal(combined.length,2);
+  assert.equal(combined.find(item=>item.title==='shared').refs.length,1);
+  assert.equal(combined.find(item=>item.title==='shared').votes,1);
+  assert.ok(combined.some(item=>item.title==='unknown'));
+  assert.equal(ranked(multipleProviders,'N','2026-12-27',months).length,1);
+}
 vm.runInContext(fs.readFileSync('site/registry.js','utf8'),context);
 const parseRegistry = vm.runInContext('parseRegistry',context);
 const txt = fs.readFileSync('site/recommendations.txt','utf8');
