@@ -15,6 +15,7 @@ jobs:
           persist-credentials: false
       - name: Verify recommendations
         run: |
+          for file in site/*.js; do node --check "$file"; done
           node scripts/check.cjs
           python3 -m unittest discover -s scripts -p 'test_refresh_registry.py'
       - name: Build web and collector images

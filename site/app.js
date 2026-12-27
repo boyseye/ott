@@ -158,10 +158,10 @@ async function loadRegistry() {
     represented + '/' + data.channels.size + '개 출처에서 영상별 작품 추천 ' + data.total + '건' +
     ' · 확인 대기 영상 ' + data.pending + '개';
   for (const channel of data.channels.values()) {
-    document.querySelector('#channel-counts').append(node('li', channel.name +
-      (channel.listed ? ' · 공개 목록 ' + channel.listed + '개' : '') +
-      ' · 추천 확인 영상 ' + channel.videos.size + '개' +
-      (channel.lastFeed ? ' · 최근 피드 확인 ' + channel.lastFeed : ''));
+    const listing = channel.listed ? ' · 공개 목록 ' + channel.listed + '개' : '';
+    const lastFeed = channel.lastFeed ? ' · 최근 피드 확인 ' + channel.lastFeed : '';
+    const count = ' · 추천 확인 영상 ' + channel.videos.size + '개';
+    document.querySelector('#channel-counts').append(node('li', channel.name + listing + count + lastFeed));
   }
   render();
 }
