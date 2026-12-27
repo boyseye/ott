@@ -70,7 +70,7 @@ function ranked(sources, provider, today, months = 1) {
     b.activeMonths - a.activeMonths || b.count - a.count || a.title.localeCompare(b.title,'ko'));
 }
 
-const recommendationBatchSize = 30;
+const recommendationBatchSize = 10;
 
 function nextBatch(pool, start) {
   return pool.slice(start, start + recommendationBatchSize);

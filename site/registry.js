@@ -1,3 +1,22 @@
+const watchServices = [
+  [/^https:\/\/www\.netflix\.com\/(?:kr\/)?title\/\d+(?:[?#]|$)/, '넷플릭스'],
+  [/^https:\/\/www\.disneyplus\.com\/(?:ko-kr\/)?browse\/entity-[\da-f-]+(?:[?#]|$)/i, '디즈니+'],
+  [/^https:\/\/www\.tving\.com\/contents\/[\w-]+(?:[?#]|$)/, '티빙'],
+  [/^https:\/\/www\.coupangplay\.com\/content\/[\w-]+(?:[?#]|$)/, '쿠팡플레이'],
+  [/^https:\/\/www\.wavve\.com\/player\/(?:movie|vod)\?(?:movieid|contentid)=[\w.-]+(?:[&#]|$)/, '웨이브'],
+  [/^https:\/\/watcha\.com\/contents\/[\w-]+(?:[?#]|$)/, '왓챠'],
+  [/^https:\/\/(?:app\.primevideo\.com\/detail\?gti=amzn1\.dv\.gti\.[\w-]+|www\.primevideo\.com\/(?:[^/?#]+\/)*detail\/[\w.-]+)(?:[?&#]|$)/, '프라임 비디오'],
+  [/^https:\/\/tv\.apple\.com\/kr\/(?:movie|show)\/[^/?#]+\/umc\.cmc\.[\w-]+(?:[?#]|$)/, 'Apple TV'],
+];
+
+function watchService(url) {
+  return watchServices.find(([pattern]) => pattern.test(url))?.[1];
+}
+
+function isWatchGuide(url) {
+  return /^https:\/\/www\.justwatch\.com\/kr\//.test(url);
+}
+
 function parseRegistry(text, expectedSources = 31) {
   const channels = new Map();
   const records = [];
@@ -21,7 +40,7 @@ function parseRegistry(text, expectedSources = 31) {
     const channel = channels.get(id);
     if (fields.length !== 9 || !channel || author !== channel.name || !title || !evidence ||
         !/^\d{4}-\d\d-\d\d$/.test(date) || !/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(url) ||
-        (guide && !guide.split('|').every(url => /^https:\/\/(www\.justwatch\.com\/kr\/|www\.netflix\.com\/kr\/title\/|www\.coupangplay\.com\/content\/)/.test(url)))) throw Error('TXT 추천 기록 오류');
+        (guide && !guide.split('|').every(url => watchService(url) || isWatchGuide(url)))) throw Error('TXT 추천 기록 오류');
     const key = url + '\t' + title;
     if (seen.has(key)) throw Error('TXT 추천 기록 중복');
     seen.add(key);

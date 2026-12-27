@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 import unicodedata
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +14,44 @@ FIELDS = ['게시일','채널ID','채널','작품','OTT','영상URL','추천근�
 SERVICES = {'Netflix':'넷플릭스','Netflix Standard with Ads':'넷플릭스','Disney Plus':'디즈니+',
             'TVING':'티빙','Coupang Play':'쿠팡플레이','wavve':'웨이브','Watcha':'왓챠',
             'Apple TV':'Apple TV','Apple TV Plus':'Apple TV','Amazon Prime Video':'프라임 비디오'}
+WATCH_DESTINATIONS = {
+    '넷플릭스': {'www.netflix.com': ('/title/', '/kr/title/')},
+    '디즈니+': {'www.disneyplus.com': ('/browse/entity-', '/ko-kr/browse/entity-')},
+    '티빙': {'www.tving.com': ('/contents/',)},
+    '쿠팡플레이': {'www.coupangplay.com': ('/content/',)},
+    '웨이브': {'www.wavve.com': ('/player/movie', '/player/vod')},
+    '왓챠': {'watcha.com': ('/contents/',)},
+    'Apple TV': {'tv.apple.com': ('/kr/movie/', '/kr/show/')},
+    '프라임 비디오': {'app.primevideo.com': ('/detail',)},
+}
+WATCH_TYPES = {'FLATRATE', 'ADS', 'FREE'}
+
+
+def watch_service(url):
+    parsed = urlsplit(url)
+    if parsed.scheme != 'https' or parsed.netloc != parsed.hostname:
+        return None
+    for service, hosts in WATCH_DESTINATIONS.items():
+        if parsed.path.startswith(hosts.get(parsed.hostname, ())):
+            return service
+    return None
+
+
+def is_watch_guide(url):
+    return url.startswith('https://www.justwatch.com/kr/')
+
+
+def offer_links(offers, services):
+    links = {}
+    for offer in offers:
+        service = SERVICES.get(offer['package']['clearName'])
+        url = offer.get('standardWebURL') or ''
+        if (service in services and offer['monetizationType'] in WATCH_TYPES
+                and watch_service(url) == service):
+            links.setdefault(service, url)
+    return sorted(links.values())
+
+
 def norm(value):
     return ''.join(c.lower() for c in unicodedata.normalize('NFKC',value) if c.isalnum())
 
@@ -21,7 +59,7 @@ def korean_day(stamp):
     return datetime.fromisoformat(stamp.replace('Z','+00:00')).astimezone(KST).date()
 
 def availability(title):
-    fields = 'content(country:KR,language:ko){title originalReleaseYear fullPath} offers(country:KR,platform:WEB){monetizationType package{clearName}}'
+    fields = 'content(country:KR,language:ko){title originalReleaseYear fullPath} offers(country:KR,platform:WEB){monetizationType standardWebURL package{clearName}}'
     query = 'query($title:String!){popularTitles(country:KR,filter:{searchQuery:$title},first:12){edges{node{... on Movie{'+fields+'} ... on Show{'+fields+'}}}}}'
     data=json.dumps({'query':query,'variables':{'title':title}}).encode()
     req=Request('https://apis.justwatch.com/graphql',data,{'Content-Type':'application/json','User-Agent':'OTT-Recommendations/1.0'})
@@ -31,8 +69,9 @@ def availability(title):
     if len(hits)!=1:
         return [],''
     path,node=next(iter(hits.items()))
-    services=sorted({SERVICES[o['package']['clearName']] for o in node['offers'] if o['monetizationType'] in ('FLATRATE','ADS','FREE') and o['package']['clearName'] in SERVICES})
-    return services,'https://www.justwatch.com'+quote(path,safe='/')
+    services=sorted({SERVICES[o['package']['clearName']] for o in node['offers'] if o['monetizationType'] in WATCH_TYPES and o['package']['clearName'] in SERVICES})
+    guide = 'https://www.justwatch.com' + quote(path, safe='/')
+    return services, '|'.join([guide, *offer_links(node['offers'], services)])
 
 def save(path, channels, rows, counts, today):
     rows=sorted(set(rows),key=lambda r:(r[0],r[1],r[5],r[3]),reverse=True)

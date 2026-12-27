@@ -7,9 +7,8 @@ from datetime import date
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
 
-from record_archive import ROOT, norm
+from record_archive import ROOT, is_watch_guide, norm, watch_service
 
 SOURCES = {
     **json.loads((ROOT / "scripts/channels.json").read_text(encoding="utf-8")),
@@ -65,11 +64,10 @@ def export(evidence, cache, output, start, end, partial=False):
             if len(release_years[key]) > 1:
                 title += f" ({year})"
                 services, source_url, checked = [], "", ""
-            parsed_url = urlsplit(source_url)
-            if parsed_url.scheme != "https" or parsed_url.hostname not in {
-                "www.justwatch.com", "www.netflix.com", "www.coupangplay.com",
-            }:
-                source_url = checked = ""
+            source_url = '|'.join(url for url in source_url.split('|')
+                                  if is_watch_guide(url) or watch_service(url))
+            if not source_url:
+                checked = ""
                 services = []
             second = entry.get("seconds")
             reason = "한국어 자막에서 추천 발언 확인"

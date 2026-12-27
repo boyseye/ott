@@ -33,18 +33,40 @@ function row(item, rank) {
   details.append(summary);
   if (range.value !== '1') details.append(node('p', item.breakdown.map(m =>
     m.month + ' 추천 ' + m.votes + '곳 / 관측 채널 ' + m.total + '곳').join(' · '), 'meta'));
+  const guides = new Set(item.refs.flatMap(ref => ref.guide ? ref.guide.split('|') : []));
+  const watchLinks = new Map();
+  for (const href of guides) {
+    const service = watchService(href);
+    if (service && !watchLinks.has(service)) watchLinks.set(service, href);
+  }
+  const watch = document.createElement('div');
+  watch.className = 'watch-links';
+  for (const [service, href] of watchLinks) {
+    const link = node('a', service + '에서 보기 ↗');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    watch.append(link);
+  }
+  if (!watchLinks.size) {
+    const guide = [...guides].find(isWatchGuide);
+    if (guide) {
+      const link = node('a', '한국 시청처 확인 ↗');
+      link.href = guide;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      watch.append(link);
+    } else {
+      watch.append(node('p', '확인된 OTT 시청 링크가 없습니다.', 'meta'));
+    }
+  }
+  details.append(watch);
   for (const ref of item.refs) {
     const link = node('a', ref.author + ' · ' + ref.date + ' ↗');
     link.href = ref.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     details.append(link, node('p', ref.evidence, 'evidence'));
-  }
-  const guide = item.refs.find(ref => ref.guide);
-  for (const href of (guide ? guide.guide.split('|') : [])) {
-    const link = node('a', '한국 시청처 확인 · ' + guide.checked + ' ↗');
-    link.href = href; link.rel = 'noopener noreferrer'; link.target = '_blank';
-    details.append(link);
   }
   li.append(details);
   return li;
@@ -103,12 +125,6 @@ async function loadRegistry() {
   if (!response.ok) throw Error('HTTP ' + response.status);
   const data = parseRegistry(await response.text(), subtitles ? 33 : 31);
   if (subtitles) {
-    const download = document.querySelector('#recommendation-records');
-    download.href = 'subtitle-recommendations.txt';
-    download.download = 'subtitle-recommendations.txt';
-    const totals = document.querySelector('#subtitle-totals');
-    totals.hidden = false;
-    if (data.partial) totals.querySelector('a').textContent = '작품별 추천 중간 집계 TXT 다운로드';
     document.querySelector('#source-method').textContent =
       '한국어 자막에서 추천이 확인된 영상으로 집계합니다. 같은 영상에서 한 작품은 한 건으로 셉니다. 시청처는 한국 기준 확인일의 구독·광고형 서비스입니다.';
   }
@@ -135,7 +151,7 @@ async function loadRegistry() {
   render();
 }
 loadRegistry().catch(() => {
-  status.textContent = '추천 TXT를 읽지 못했습니다. 잠시 후 새로고침해 주세요.';
+  status.textContent = '추천 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
   next.disabled = true;
 });
 setInterval(() => { if (koreaDay() !== pageDay) render(); }, 60000);

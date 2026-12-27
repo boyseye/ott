@@ -5,4 +5,5 @@
 #shows a{display:block;padding:.55em 0;color:inherit}#coverage{font-size:.9rem;margin:0 0 1em}#coverage:empty{display:none}
 
 .evidence{margin:-4px 0 14px 46px;color:#485965;font-size:.9rem}.method a{color:#22566b}#channel-counts li{border:0;margin:.35em 0}
-.archive-link a{color:#22566b;font-weight:700}.archive-link{text-align:right}
+.watch-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 12px 12px 46px}
+.watch-links a{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:6px 12px;border:1px solid #aab4b8;border-radius:8px;font-weight:700}
