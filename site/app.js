@@ -10,6 +10,7 @@ projectorToggle.onclick = () => {
   projectorToggle.setAttribute('aria-label', '영사기 ' + action);
 };
 let catalog = [];
+let posters = new Map();
 const range = document.querySelector('#range');
 range.onchange = render;
 const cache = new Map();
@@ -22,13 +23,26 @@ function node(tag, text, className) {
   return element;
 }
 
-function row(item, rank) {
+function row(item) {
   const li = document.createElement('li');
   const details = document.createElement('details');
   const summary = document.createElement('summary');
-  const plus = node('span', '+', 'plus');
-  plus.setAttribute('aria-hidden','true');
-  summary.append(node('span', String(rank).padStart(2,'0'), 'rank'), node('strong', item.title, 'title'), plus);
+  const poster = node('span', '', 'poster');
+  poster.setAttribute('aria-hidden', 'true');
+  const path = posters.get(item.title);
+  if (path && /^\/poster\/\d+\/s166\/[\w%.+-]+\.webp$/.test(path)) {
+    const image = document.createElement('img');
+    image.alt = '';
+    image.width = 36;
+    image.height = 54;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.referrerPolicy = 'no-referrer';
+    image.addEventListener('error', () => image.remove(), {once:true});
+    image.src = 'https://images.justwatch.com' + path;
+    poster.append(image);
+  }
+  summary.append(node('strong', item.title, 'title'), poster);
   details.append(summary);
   const services = new Set(item.refs.flatMap(ref => ref.providers));
   const guides = new Set(item.refs.flatMap(ref => ref.guide ? ref.guide.split('|') : []));
@@ -88,7 +102,7 @@ function render() {
   const {pool, start} = selection;
   const batch = nextBatch(pool, start);
   document.querySelector('#heading').textContent = start ? '재추천' : '전체 추천';
-  list.replaceChildren(...batch.map((item, index) => row(item, index + 1)));
+  list.replaceChildren(...batch.map(row));
   const remaining = pool.length - start - batch.length;
   next.disabled = remaining === 0;
   status.textContent = pool.length
@@ -105,6 +119,8 @@ function render() {
   };
 }
 async function loadRegistry() {
+  const posterIndex = fetch('posters.json', {cache:'no-cache'}).then(response => response.ok ? response.json() : {})
+    .catch(() => ({}));
   const [baseResponse, subtitleResponse] = await Promise.all([
     fetch('recommendations.txt', {cache:'no-store'}),
     fetch('subtitle-recommendations.txt', {cache:'no-store'}),
@@ -117,6 +133,7 @@ async function loadRegistry() {
     const subtitles = parseRegistry(await subtitleResponse.text(), 33);
     data = combineRegistries(base, subtitles);
   }
+  posters = new Map(Object.entries((await posterIndex) ?? {}));
   catalog = data.records;
   render();
 }

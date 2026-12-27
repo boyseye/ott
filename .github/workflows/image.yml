@@ -25,7 +25,7 @@ jobs:
       - name: Check served files
         run: |
           docker run -d -p 127.0.0.1:18086:80 "ott-web:$GITHUB_SHA"
-          for file in index.html registry.js rank.js app.js style.css recommendations.txt public-videos.txt; do
+          for file in index.html registry.js rank.js app.js style.css posters.json recommendations.txt public-videos.txt; do
             curl --retry 8 --retry-all-errors -fsS "http://127.0.0.1:18086/$file" -o /tmp/asset
             cmp "site/$file" /tmp/asset
           done

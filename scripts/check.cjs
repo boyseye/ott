@@ -88,6 +88,12 @@ assert.ok(registry.total>0);
 assert.equal(registry.total,txt.split('\n').filter(s=>/^\d{4}-/.test(s)).length);
 assert.equal(registry.pending,txt.split('\n').filter(s=>s.startsWith('# 확인대기\t')).length);
 assert.equal(periodStart('2026-12-27',240),'2006-12-28');
+const posters = JSON.parse(fs.readFileSync('site/posters.json', 'utf8'));
+assert.ok(Object.keys(posters).length > 0);
+for (const [title, poster] of Object.entries(posters)) {
+  assert.ok(title.trim());
+  assert.match(poster, /^\/poster\/\d+\/s166\/[\w%.+-]+\.webp$/);
+}
 if (fs.existsSync('site/subtitle-recommendations.txt') || fs.existsSync('site/subtitle-totals.txt')) {
   const subtitles = parseRegistry(fs.readFileSync('site/subtitle-recommendations.txt','utf8'),33);
   const totals = fs.readFileSync('site/subtitle-totals.txt','utf8').trim().split(/\r?\n/);
