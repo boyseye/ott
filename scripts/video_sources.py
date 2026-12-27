@@ -1,5 +1,5 @@
-from urllib.error import HTTPError
 """Discover public movie videos and use their dated, publisher-supplied metadata."""
+from urllib.error import HTTPError
 import json
 import logging
 import re

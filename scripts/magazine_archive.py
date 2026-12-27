@@ -37,7 +37,7 @@ def section_picks(headline, article):
         for provider in platforms:
             for alias in PLATFORMS[provider]:
                 name = name.replace(alias,"")
-        name = name.strip(" |·:-()[]<>")
+        name = re.sub(r"^[❶-❿]\s*", "", name.split(" | [")[-1]).strip(" |·:–-()[]<>")
         if not name or len(name)>45 or re.search(r"추천|볼만|정주행|https?://|보러가기|다시보기",name):
             continue
         for provider in platforms:

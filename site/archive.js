@@ -501,7 +501,7 @@ const archivedSources = [
     "author": "더블유 코리아",
     "url": "https://www.wkorea.com/2023/06/30/%eb%85%bc%eb%9e%80-%ec%86%8d%ec%97%90-%ea%b0%9c%eb%b4%89%ed%95%98%eb%8a%94-7%ec%9b%94-ott-%ed%94%84%eb%a1%9c%ea%b7%b8%eb%9e%a8/",
     "titles": [
-      "썸머, 러브머신 블루스 Summer, Lovemachine, Blues"
+      "썸머, 러브머신 블루스"
     ]
   },
   {
@@ -510,7 +510,7 @@ const archivedSources = [
     "author": "더블유 코리아",
     "url": "https://www.wkorea.com/2023/06/30/%eb%85%bc%eb%9e%80-%ec%86%8d%ec%97%90-%ea%b0%9c%eb%b4%89%ed%95%98%eb%8a%94-7%ec%9b%94-ott-%ed%94%84%eb%a1%9c%ea%b7%b8%eb%9e%a8/",
     "titles": [
-      "더 데이스 The Days"
+      "더 데이스"
     ]
   },
   {
@@ -546,7 +546,7 @@ const archivedSources = [
     "author": "지큐 코리아",
     "url": "https://www.gqkorea.co.kr/2024/08/23/%eb%b2%8c%ec%8d%a8%eb%b6%80%ed%84%b0-%ec%97%ac%eb%a6%84%ec%9d%84-%ec%b6%94%ec%96%b5%ed%95%b4-ott%eb%b3%84-%ec%98%a4%eb%a6%ac%ec%a7%80%eb%84%90-%eb%93%9c%eb%9d%bc%eb%a7%88-%ec%8b%9c%eb%a6%ac%ec%a6%88/",
     "titles": [
-      "❶ 술꾼 도시 여자들 –"
+      "술꾼도시여자들"
     ]
   },
   {
@@ -555,7 +555,7 @@ const archivedSources = [
     "author": "지큐 코리아",
     "url": "https://www.gqkorea.co.kr/2024/08/23/%eb%b2%8c%ec%8d%a8%eb%b6%80%ed%84%b0-%ec%97%ac%eb%a6%84%ec%9d%84-%ec%b6%94%ec%96%b5%ed%95%b4-ott%eb%b3%84-%ec%98%a4%eb%a6%ac%ec%a7%80%eb%84%90-%eb%93%9c%eb%9d%bc%eb%a7%88-%ec%8b%9c%eb%a6%ac%ec%a6%88/",
     "titles": [
-      "❷ 너의 시간 속으로 –"
+      "너의 시간 속으로"
     ]
   },
   {
@@ -601,8 +601,8 @@ const archivedSources = [
     "author": "지큐 코리아",
     "url": "https://www.gqkorea.co.kr/2025/12/13/%ed%86%a0%ec%a2%85-ott%ec%97%90%ec%84%9c-%eb%a7%8c%eb%93%a0-%ec%8b%9c%eb%a6%ac%ec%a6%88-%ec%84%b1%ea%b3%b5%ec%8b%9c%eb%8c%80%ea%b0%80-%ec%97%b4%eb%a0%b8%eb%8b%a4-%eb%8b%a4%ec%8b%9c-%eb%b3%bc%eb%a7%8c/",
     "titles": [
-      "죽음 끝에서 시작된 열두 번의 삶 | [이재, 곧 죽습니다",
-      "아름다운 괴물의 파멸과 구원 | [친애하는 X"
+      "이재, 곧 죽습니다",
+      "친애하는 X"
     ]
   },
   {
@@ -611,8 +611,8 @@ const archivedSources = [
     "author": "지큐 코리아",
     "url": "https://www.gqkorea.co.kr/2025/12/13/%ed%86%a0%ec%a2%85-ott%ec%97%90%ec%84%9c-%eb%a7%8c%eb%93%a0-%ec%8b%9c%eb%a6%ac%ec%a6%88-%ec%84%b1%ea%b3%b5%ec%8b%9c%eb%8c%80%ea%b0%80-%ec%97%b4%eb%a0%b8%eb%8b%a4-%eb%8b%a4%ec%8b%9c-%eb%b3%bc%eb%a7%8c/",
     "titles": [
-      "전설의 싸움짱이 된 찌질이의 반란 | [소년시대",
-      "수상한 가족의 통쾌한 응징 | [가족계획"
+      "소년시대",
+      "가족계획"
     ]
   }
 ];
