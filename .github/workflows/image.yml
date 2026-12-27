@@ -1,0 +1,37 @@
+name: Build OTT images
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify recommendations
+        run: node scripts/check.cjs
+      - name: Build web and collector images
+        run: |
+          docker build -t "ott-web:$GITHUB_SHA" .
+          docker build -f Dockerfile.collector -t "ott-collector:$GITHUB_SHA" .
+      - name: Check served files
+        run: |
+          docker run -d -p 127.0.0.1:18086:80 "ott-web:$GITHUB_SHA"
+          for file in index.html rank.js app.js style.css sources.js live/sources.js; do
+            curl --retry 8 --retry-all-errors -fsS "http://127.0.0.1:18086/$file" -o /tmp/asset
+            cmp "site/$file" /tmp/asset
+          done
+          docker run --rm "ott-collector:$GITHUB_SHA" python -m py_compile refresh.py
+      - name: Export tested images
+        run: docker save "ott-web:$GITHUB_SHA" "ott-collector:$GITHUB_SHA" | gzip -1 > ott-images.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ott-arm64-${{ github.sha }}
+          path: ott-images.tar.gz
+          compression-level: 0
+          retention-days: 14

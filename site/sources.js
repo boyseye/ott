@@ -1,0 +1,216 @@
+const sources = [
+  {
+    "provider": "넷플릭스",
+    "date": "2026-12-15",
+    "author": "동구리OTT랩",
+    "url": "https://ott.beforeforget.co.kr/guides/mood-hub-2026/",
+    "titles": [
+      "기프트",
+      "크리스마스에 홀리다",
+      "8월의 크리스마스",
+      "천천히 강렬하게",
+      "로맨틱 홀리데이",
+      "클리프 부스의 더 뻔뻔한 모험",
+      "오만과 편견"
+    ]
+  },
+  {
+    "provider": "넷플릭스",
+    "date": "2026-12-13",
+    "author": "인포픽",
+    "url": "https://info-pick.kr/netflix-movie-recommendations-2026-december/",
+    "titles": [
+      "호프",
+      "그래비티",
+      "인턴",
+      "노트북",
+      "라스트 크리스마스",
+      "크리스마스에 홀리다",
+      "타인의 이름으로",
+      "드래곤 길들이기",
+      "노바디",
+      "오케이 마담2",
+      "경주기행",
+      "가능한 사랑"
+    ]
+  },
+  {
+    "provider": "넷플릭스",
+    "date": "2026-12-03",
+    "author": "인포맨스",
+    "url": "https://infomans.com/netflix-december-2026/",
+    "titles": [
+      "천천히 강렬하게",
+      "호프",
+      "크로스 2",
+      "클리프 부스의 더 뻔뻔한 모험",
+      "에밀리 파리에 가다"
+    ]
+  },
+  {
+    "provider": "넷플릭스",
+    "date": "2026-12-04",
+    "author": "넷플릭스 코리아",
+    "url": "https://www.youtube.com/watch?v=OBzTn5kRPJI",
+    "titles": [
+      "호프",
+      "기프트",
+      "인 더 그레이",
+      "스타의 보디가드"
+    ]
+  },
+  {
+    "provider": "넷플릭스",
+    "date": "2026-12-11",
+    "author": "넷플릭스 코리아",
+    "url": "https://www.youtube.com/watch?v=b6TGoo1s7WU",
+    "titles": [
+      "천천히 강렬하게",
+      "더 드라마",
+      "나인 투 식스"
+    ]
+  },
+  {
+    "provider": "넷플릭스",
+    "date": "2026-12-22",
+    "author": "볼래말래",
+    "url": "https://ooday.co.kr/columns/christmas-movies-2026",
+    "titles": [
+      "로맨틱 홀리데이",
+      "클라우스"
+    ]
+  },
+  {
+    "provider": "디즈니+",
+    "date": "2026-12-22",
+    "author": "볼래말래",
+    "url": "https://ooday.co.kr/columns/christmas-movies-2026",
+    "titles": [
+      "나 홀로 집에"
+    ]
+  },
+  {
+    "provider": "디즈니+",
+    "date": "2026-12-10",
+    "author": "디즈니+ 코리아",
+    "url": "https://www.youtube.com/watch?v=tlPDnfWqBgs",
+    "titles": [
+      "나 홀로 집에"
+    ]
+  },
+  {
+    "provider": "디즈니+",
+    "date": "2026-12-02",
+    "author": "지플릭스",
+    "url": "https://gflix.kr/?p=5160",
+    "titles": [
+      "토이 스토리 5",
+      "올빼미",
+      "아바타: 불과 재",
+      "블랙 스완",
+      "더 메뉴",
+      "레드 스패로",
+      "로건",
+      "블랙 위도우",
+      "가디언즈 오브 갤럭시: Volume 3",
+      "노매드랜드",
+      "포드 V 페라리",
+      "킹덤 오브 헤븐",
+      "죽은 시인의 사회",
+      "월터의 상상은 현실이 된다",
+      "미스 리틀 선샤인",
+      "악마는 프라다를 입는다 2",
+      "윔피 키드: 아찔한 휴가 일기",
+      "마티 슈프림",
+      "도그 스타: 마지막 희망"
+    ]
+  },
+  {
+    "provider": "디즈니+",
+    "date": "2026-12-15",
+    "author": "동구리OTT랩",
+    "url": "https://ott.beforeforget.co.kr/guides/mood-hub-2026/",
+    "titles": [
+      "마티 슈프림",
+      "윔피 키드: 아찔한 휴가 일기",
+      "34번가의 기적",
+      "크리스마스 아지트 대작전"
+    ]
+  },
+  {
+    "provider": "티빙",
+    "date": "2026-12-15",
+    "author": "동구리OTT랩",
+    "url": "https://ott.beforeforget.co.kr/guides/mood-hub-2026/",
+    "titles": [
+      "해피 뉴 이어",
+      "기프트",
+      "너의 그라운드",
+      "대탈출: 도시괴담",
+      "대리수능",
+      "오디세이"
+    ]
+  },
+  {
+    "provider": "티빙",
+    "date": "2026-12-22",
+    "author": "볼래말래",
+    "url": "https://ooday.co.kr/columns/christmas-movies-2026",
+    "titles": [
+      "해피 뉴 이어"
+    ]
+  },
+  {
+    "provider": "티빙",
+    "date": "2026-12-04",
+    "author": "CJ 뉴스룸",
+    "url": "https://cjnews.cj.net/?p=83211",
+    "titles": [
+      "대탈출: 도시괴담",
+      "절월량: 달을 만났을 때",
+      "백코트: 30년의 시간 속으로",
+      "오디세이"
+    ]
+  },
+  {
+    "provider": "티빙",
+    "date": "2026-12-11",
+    "author": "CJ 뉴스룸",
+    "url": "https://cjnews.cj.net/?p=83457",
+    "titles": [
+      "듄",
+      "듄: 파트 2",
+      "천사낭자소표사: 나의 보디가드 신부",
+      "유루유리: 여름방학!"
+    ]
+  },
+  {
+    "provider": "티빙",
+    "date": "2026-12-18",
+    "author": "CJ 뉴스룸",
+    "url": "https://cjnews.cj.net/티빙-위클리-픽-올겨울-가장-완벽한-크리스마스-플레/",
+    "titles": [
+      "기프트",
+      "미스터트롯4",
+      "복면가왕: 황금마스크",
+      "과속스캔들",
+      "크리스마스에 기적을 만날 확률",
+      "패밀리 맨",
+      "우리가 만난 겨울",
+      "세렌디피티"
+    ]
+  },
+  {
+    "provider": "티빙",
+    "date": "2026-12-24",
+    "author": "CJ 뉴스룸",
+    "url": "https://cjnews.cj.net/티빙-위클리-픽-2026년의-마지막을-따뜻하게-채워줄-이/",
+    "titles": [
+      "연말특선예능 담합대회",
+      "너의 그라운드",
+      "레이니 데이 인 뉴욕",
+      "취사병 전설이 되다",
+      "미트 페어런츠 4"
+    ]
+  }
+];

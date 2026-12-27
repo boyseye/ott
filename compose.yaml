@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${OTT_BIND:-127.0.0.1}:${OTT_PORT:-8080}:80"
+    volumes:
+      - feeds:/usr/share/nginx/html/live:ro
+  collector:
+    build:
+      context: .
+      dockerfile: Dockerfile.collector
+    restart: unless-stopped
+    volumes:
+      - feeds:/data
+volumes:
+  feeds:

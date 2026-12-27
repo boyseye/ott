@@ -1,0 +1,25 @@
+function koreaDay(now = new Date()) {
+  return new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 10);
+}
+
+function ranked(sources, provider, today) {
+  const cutoff = new Date(Date.parse(today) - 29 * 86400000).toISOString().slice(0, 10);
+  const titles = new Map();
+  for (const source of sources) {
+    if (source.provider !== provider || source.date < cutoff || source.date > today) continue;
+    for (const title of source.titles) {
+      if (!titles.has(title)) titles.set(title, new Map());
+      titles.get(title).set(source.url, source);
+    }
+  }
+  return Array.from(titles, ([title, urls]) => {
+    const refs = [...urls.values()].sort((a, b) => b.date.localeCompare(a.date));
+    return {title, refs, count: new Set(refs.map(ref => ref.author)).size};
+  }).sort((a,b) => b.count - a.count || b.refs[0].date.localeCompare(a.refs[0].date)
+    || a.title.localeCompare(b.title, 'ko'));
+}
+
+function nextBatch(pool, start) {
+  if (pool.length <= 10) return pool;
+  return Array.from({length: Math.min(10, pool.length - 10)}, (_, i) => pool[(start + i) % pool.length]);
+}
