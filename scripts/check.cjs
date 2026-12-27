@@ -4,6 +4,10 @@ const vm = require('node:vm');
 const context = vm.createContext({URL});
 for (const file of ['sources','rank']) vm.runInContext(fs.readFileSync('site/' + file + '.js','utf8'),context);
 const { sources, ranked, nextBatch } = vm.runInContext('({sources, ranked, nextBatch})',context);
+const largePool = Array.from({length: 215}, (_, index) => index);
+for (const [offset, length] of [[0,100], [100,100], [200,15], [215,0]]) {
+  assert.deepEqual(nextBatch(largePool, offset), largePool.slice(offset, offset + length));
+}
 for (const source of sources) {
   assert.equal(new URL(source.url).protocol, 'https:');
   assert.match(source.date,/^\d{4}-\d\d-\d\d$/);
@@ -12,9 +16,9 @@ for (const provider of new Set(sources.map(s => s.provider))) {
   const pool = ranked(sources, provider, '2026-12-27');
   assert.ok(pool.length >= 20,provider);
   const seen = new Set();
-  for (let start = 0; start < pool.length; start += 10) {
+  for (let start = 0; start < pool.length; start += 100) {
     const batch = nextBatch(pool, start);
-    assert.equal(batch.length, Math.min(10, pool.length - start));
+    assert.equal(batch.length, Math.min(100, pool.length - start));
     for (const item of batch) {
       assert.ok(!seen.has(item.title));
       seen.add(item.title);
@@ -123,9 +127,9 @@ for(const service of new Set(registry.records.map(r=>r.provider))){
   for(const months of [1,2,6,12,36,60,120,240]){
     const pool=ranked(registry.records,service,registry.period[1],months);
     const all=new Set();
-    for(let offset=0;offset<pool.length;offset+=10){
+    for(let offset=0;offset<pool.length;offset+=100){
       const batch = nextBatch(pool, offset);
-      assert.equal(batch.length, Math.min(10, pool.length - offset));
+      assert.equal(batch.length, Math.min(100, pool.length - offset));
       for(const r of batch){assert.ok(!all.has(r.title));all.add(r.title);}
     }
     assert.equal(all.size,pool.length);
