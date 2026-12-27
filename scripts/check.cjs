@@ -72,6 +72,23 @@ assert.ok(registry.total>0);
 assert.equal(registry.total,txt.split('\n').filter(s=>/^\d{4}-/.test(s)).length);
 assert.equal(registry.pending,txt.split('\n').filter(s=>s.startsWith('# 확인대기\t')).length);
 assert.equal(periodStart('2026-12-27',240),'2006-12-28');
+if (fs.existsSync('site/subtitle-recommendations.txt') || fs.existsSync('site/subtitle-totals.txt')) {
+  const subtitles = parseRegistry(fs.readFileSync('site/subtitle-recommendations.txt','utf8'),33);
+  const totals = fs.readFileSync('site/subtitle-totals.txt','utf8').trim().split(/\r?\n/);
+  const count = totals.reduce((sum,line) => {
+    const fields = line.split('\t');
+    assert.equal(fields.length,4);
+    assert.match(fields[0],/^\d{4}$/);
+    assert.ok(fields[1] && fields[3]);
+    assert.match(fields[2],/^[1-9]\d*$/);
+    return sum + Number(fields[2]);
+  },0);
+  assert.ok(subtitles.total > 0);
+  assert.equal(count,subtitles.total);
+  for (const r of subtitles.records) {
+    assert.ok(r.date >= subtitles.period[0] && r.date <= subtitles.period[1]);
+  }
+}
 for(const r of registry.records) assert.ok(r.date>=registry.period[0] && r.date<=registry.period[1]);
 for(const service of new Set(registry.records.map(r=>r.provider))){
   for(const months of [1,2,6,12,36,60,120,240]){

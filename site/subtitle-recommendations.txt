@@ -1,0 +1,224 @@
+# 검색기간	2006-12-28	2026-12-27
+# 수집상태	중간 집계
+# 채널	UCaHGOzOyeYzLQeKsVkfLEGA	지무비 : G Movie	10
+# 채널	UCpcft4FJXgUjnxWoQYsl7Ug	고몽	1
+# 채널	UC79hJz6y1EEiIkwfHOuWC4w	김시선	7
+# 채널	UCrBpV_pG2kyMMEHCMTNzjAQ	리뷰엉이: Owl's Review	0
+# 채널	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	2
+# 채널	UCJOTgAmY3S0mz-6imyhkj8g	뭅뭅	0
+# 채널	UCMguxwveCsLVpyKrLz-EFTg	달빛뮤즈	0
+# 채널	UCxlv4aOnrRTXMRSL8bVJqEw	B Man 삐맨	1
+# 채널	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	16
+# 채널	UCb_GEWOGkCTXawWZKDtALwg	구불	4
+# 채널	UCKNdfTZCJuOQfWN5Pe5UAAQ	빨강도깨비	1
+# 채널	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	6
+# 채널	UCtwxuughKbSAV0e4bnz4ORg	홍시네마 𝘏𝘰𝘯𝘨𝘊𝘪𝘯𝘦𝘮𝘢	0
+# 채널	UCpr2S3SBmyjvrx9Q4pLUZHw	movie trip 무비트립	3
+# 채널	UCKBzr20577Xcn0LJoRVES_A	무비띵크_Movie Think	1
+# 채널	UCPpfTHg0QAHH4WqKZuLzimg	기묘한 케이지	3
+# 채널	UCiiC3grOarOVIg5LZgXJnWw	민호타우르스	0
+# 채널	UCIXvXBYSc9fQ7Ri5SM1r8xA	라이너의 컬쳐쇼크	2
+# 채널	UCKFakQUa9S6TXO15xjYA1Eg	거의없다	3
+# 채널	UCZLmL8OfgaKPcsJNTaikjFA	B급 리뷰	0
+# 채널	UCyjiqn9No1prLHIcTUA0ZzA	쏨작가의지식사전	0
+# 채널	UCu3BjLd03jxTVHXTPqZ77iQ	천재이승국 GeniusSKLee	1
+# 채널	UCXg0sXx6e6uFjLIzvIN4hoA	영화중독	0
+# 채널	UCZQ4HabX_d9IJanFajhUW9A	시네마녀	0
+# 채널	UCaWVEjVYBOSpB4gIHv78aFA	영민하다	0
+# 채널	UCQAtlNjpgBRx2pqDyG9H-eg	찐뷰 영화리뷰	0
+# 채널	UC4ibvKUxGFpuCkwRu8B_ong	무비콕 (Movie cok)	0
+# 채널	UCz4vMhiedEWgICIF7NBYiYA	씨네21	1
+# 채널	UCO0t1-w4ab7KJrzmmsDzjxw	카라멜팝콘	0
+# 채널	UClslh5Ezb6AbDpx-MjLJ8Cw	영화 읽어주는 남자	0
+# 채널	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	19
+# 채널	UC5biYYSX5sh4QR98ekCd8KA	출발! 비디오 여행	3
+# 채널	UCb-jCr2tAZT3aj-RqfEF7MA	SBS · 영화는 수다다	5
+게시일	채널ID	채널	작품	OTT	영상URL	추천근거	시청처근거	시청처확인일
+2026-12-27	UCKFakQUa9S6TXO15xjYA1Eg	거의없다	듄: 파트 3	시청처 미확인	https://www.youtube.com/watch?v=xlt7XZtaWgk	한국어 자막에서 추천 발언 확인		
+2026-12-27	UCu3BjLd03jxTVHXTPqZ77iQ	천재이승국 GeniusSKLee	프로젝트 헤일메리	시청처 미확인	https://www.youtube.com/watch?v=tVESpt-Hd94	한국어 자막에서 추천 발언 확인		
+2026-12-27	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	크리스탈 레이크	시청처 미확인	https://www.youtube.com/watch?v=dX2epwf2HVU	한국어 자막에서 추천 발언 확인		
+2026-12-27	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	캐리	시청처 미확인	https://www.youtube.com/watch?v=dX2epwf2HVU	한국어 자막에서 추천 발언 확인		
+2026-12-27	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	위도우스 베이의 저주	시청처 미확인	https://www.youtube.com/watch?v=dX2epwf2HVU	한국어 자막에서 추천 발언 확인		
+2026-12-27	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	오프 캠퍼스	프라임 비디오	https://www.youtube.com/watch?v=dX2epwf2HVU	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/TV-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/opeu-kaempeoseu	2026-12-27
+2026-12-27	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	세븐 킹덤의 기사	시청처 미확인	https://www.youtube.com/watch?v=dX2epwf2HVU	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/TV-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/a-knight-of-the-seven-kingdoms-the-hedge-knight	2026-12-27
+2026-12-27	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	랜턴스	시청처 미확인	https://www.youtube.com/watch?v=dX2epwf2HVU	한국어 자막에서 추천 발언 확인		
+2026-12-27	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	더 피트	시청처 미확인	https://www.youtube.com/watch?v=dX2epwf2HVU	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/TV-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/deo-piteu	2026-12-27
+2026-12-27	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	외교관	넷플릭스	https://www.youtube.com/watch?v=dX2epwf2HVU	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/TV-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/the-diplomat	2026-12-27
+2026-12-27	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	라이어니스	시청처 미확인	https://www.youtube.com/watch?v=dX2epwf2HVU	한국어 자막에서 추천 발언 확인		
+2026-12-27	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	슬로 호시스	시청처 미확인	https://www.youtube.com/watch?v=dX2epwf2HVU	한국어 자막에서 추천 발언 확인		
+2026-12-27	UCaHGOzOyeYzLQeKsVkfLEGA	지무비 : G Movie	너의 그라운드	시청처 미확인	https://www.youtube.com/watch?v=4H2F1vCQmNQ	한국어 자막에서 추천 발언 확인		
+2026-12-26	UCaHGOzOyeYzLQeKsVkfLEGA	지무비 : G Movie	가족계획	시청처 미확인	https://www.youtube.com/watch?v=w6j4JzH5QII	한국어 자막에서 추천 발언 확인		
+2026-12-25	UCaHGOzOyeYzLQeKsVkfLEGA	지무비 : G Movie	김과장	왓챠|웨이브	https://www.youtube.com/watch?v=ttCcPYNhrIg	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/TV-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/gimgwajang	2026-12-27
+2026-12-25	UC79hJz6y1EEiIkwfHOuWC4w	김시선	실록	시청처 미확인	https://www.youtube.com/watch?v=73W4ZtUg-CM	한국어 자막에서 추천 발언 확인		
+2026-12-24	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	천천히 강렬하게	넷플릭스	https://www.youtube.com/watch?v=DPC7p9r3e0s	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/TV-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/ceonceonhi-gangryeolhage	2026-12-27
+2026-12-24	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	지우러 가는 길	시청처 미확인	https://www.youtube.com/watch?v=DPC7p9r3e0s	한국어 자막에서 추천 발언 확인		
+2026-12-24	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	레이 건	시청처 미확인	https://www.youtube.com/watch?v=DPC7p9r3e0s	한국어 자막에서 추천 발언 확인		
+2026-12-24	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	아메리칸즈	시청처 미확인	https://www.youtube.com/watch?v=DPC7p9r3e0s	한국어 자막에서 추천 발언 확인		
+2026-12-23	UCb_GEWOGkCTXawWZKDtALwg	구불	미드웨이	왓챠|티빙	https://www.youtube.com/watch?v=igPftAWPpJI	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/mideuwei-2019	2026-12-27
+2026-12-20	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	구르믈 버서난 달처럼	왓챠|웨이브|티빙	https://www.youtube.com/watch?v=nOEaFx1R7xU	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/gureumeul-beoseonan-dalceoreom	2026-12-27
+2026-12-16	UCz4vMhiedEWgICIF7NBYiYA	씨네21	듄: 파트 3	시청처 미확인	https://www.youtube.com/watch?v=rIEjRKwkLUc	한국어 자막에서 추천 발언 확인		
+2026-12-16	UCKNdfTZCJuOQfWN5Pe5UAAQ	빨강도깨비	판타스틱 4: 새로운 출발	시청처 미확인	https://www.youtube.com/watch?v=qyV8M2VHsLY	한국어 자막에서 추천 발언 확인		
+2026-12-16	UCKNdfTZCJuOQfWN5Pe5UAAQ	빨강도깨비	썬더볼츠*	시청처 미확인	https://www.youtube.com/watch?v=qyV8M2VHsLY	한국어 자막에서 추천 발언 확인		
+2026-12-16	UCKNdfTZCJuOQfWN5Pe5UAAQ	빨강도깨비	데드풀과 울버린	시청처 미확인	https://www.youtube.com/watch?v=qyV8M2VHsLY	한국어 자막에서 추천 발언 확인		
+2026-12-16	UCKBzr20577Xcn0LJoRVES_A	무비띵크_Movie Think	어벤져스: 둠스데이	시청처 미확인	https://www.youtube.com/watch?v=p92h5mQj28s	한국어 자막에서 추천 발언 확인		
+2026-12-16	UCKBzr20577Xcn0LJoRVES_A	무비띵크_Movie Think	로키	시청처 미확인	https://www.youtube.com/watch?v=p92h5mQj28s	한국어 자막에서 추천 발언 확인		
+2026-12-16	UCKBzr20577Xcn0LJoRVES_A	무비띵크_Movie Think	어벤져스: 엔드게임	시청처 미확인	https://www.youtube.com/watch?v=p92h5mQj28s	한국어 자막에서 추천 발언 확인		
+2026-12-16	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	신의 구슬	시청처 미확인	https://www.youtube.com/watch?v=Xki8n4Kaluo	한국어 자막에서 추천 발언 확인		
+2026-12-15	UC79hJz6y1EEiIkwfHOuWC4w	김시선	천천히 강렬하게	넷플릭스	https://www.youtube.com/watch?v=0ezh6paaru8	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/TV-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/ceonceonhi-gangryeolhage	2026-12-27
+2026-12-14	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	클리너	시청처 미확인	https://www.youtube.com/watch?v=y8FYbDJTVsA	한국어 자막에서 추천 발언 확인		
+2026-12-14	UCIXvXBYSc9fQ7Ri5SM1r8xA	라이너의 컬쳐쇼크	엑스맨: 데이즈 오브 퓨처 패스트	시청처 미확인	https://www.youtube.com/watch?v=PC-0qNMzcYQ	한국어 자막에서 추천 발언 확인		
+2026-12-13	UCKFakQUa9S6TXO15xjYA1Eg	거의없다	브레이킹 배드	시청처 미확인	https://www.youtube.com/watch?v=_WrJ8DNumA4	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	치욕의 대지	시청처 미확인	https://www.youtube.com/watch?v=wWJroKlvoL0	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	토니 타키타니	시청처 미확인	https://www.youtube.com/watch?v=wWJroKlvoL0	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCxlv4aOnrRTXMRSL8bVJqEw	B Man 삐맨	듄: 파트 3	시청처 미확인	https://www.youtube.com/watch?v=EeuVnu-3gMc	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	호프	시청처 미확인	https://www.youtube.com/watch?v=9gzhp8V-TUI	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	눈 둘 데가 없네	시청처 미확인	https://www.youtube.com/watch?v=9gzhp8V-TUI	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	가능한 사랑	넷플릭스	https://www.youtube.com/watch?v=9gzhp8V-TUI	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/ganeunghan-sarang	2026-12-27
+2026-12-11	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	호루몽	시청처 미확인	https://www.youtube.com/watch?v=9gzhp8V-TUI	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	철들 무렵	시청처 미확인	https://www.youtube.com/watch?v=9gzhp8V-TUI	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	산양들	시청처 미확인	https://www.youtube.com/watch?v=9gzhp8V-TUI	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	만약에 우리	시청처 미확인	https://www.youtube.com/watch?v=9gzhp8V-TUI	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	내일의 민재	시청처 미확인	https://www.youtube.com/watch?v=9gzhp8V-TUI	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	광장	시청처 미확인	https://www.youtube.com/watch?v=9gzhp8V-TUI	한국어 자막에서 추천 발언 확인		
+2026-12-11	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	지난 여름	시청처 미확인	https://www.youtube.com/watch?v=9gzhp8V-TUI	한국어 자막에서 추천 발언 확인		
+2026-12-09	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	신의 구슬	시청처 미확인	https://www.youtube.com/watch?v=6nMf_wcv_jw	한국어 자막에서 추천 발언 확인		
+2026-12-07	UC79hJz6y1EEiIkwfHOuWC4w	김시선	내일의 민재	시청처 미확인	https://www.youtube.com/watch?v=mmLpVHvf9TA	한국어 자막에서 추천 발언 확인		
+2026-12-06	UCKFakQUa9S6TXO15xjYA1Eg	거의없다	체르노빌	시청처 미확인	https://www.youtube.com/watch?v=g8R6IKgllKA	한국어 자막에서 추천 발언 확인		
+2026-12-06	UCKFakQUa9S6TXO15xjYA1Eg	거의없다	홈랜드	시청처 미확인	https://www.youtube.com/watch?v=g8R6IKgllKA	한국어 자막에서 추천 발언 확인		
+2026-12-06	UCKFakQUa9S6TXO15xjYA1Eg	거의없다	왕좌의 게임	시청처 미확인	https://www.youtube.com/watch?v=g8R6IKgllKA	한국어 자막에서 추천 발언 확인		
+2026-12-06	UCKFakQUa9S6TXO15xjYA1Eg	거의없다	브레이킹 배드	시청처 미확인	https://www.youtube.com/watch?v=g8R6IKgllKA	한국어 자막에서 추천 발언 확인		
+2026-12-06	UCKFakQUa9S6TXO15xjYA1Eg	거의없다	더 와이어	시청처 미확인	https://www.youtube.com/watch?v=g8R6IKgllKA	한국어 자막에서 추천 발언 확인		
+2026-12-06	UCKFakQUa9S6TXO15xjYA1Eg	거의없다	밴드 오브 브라더스	시청처 미확인	https://www.youtube.com/watch?v=g8R6IKgllKA	한국어 자막에서 추천 발언 확인		
+2026-12-06	UCKFakQUa9S6TXO15xjYA1Eg	거의없다	프렌즈	시청처 미확인	https://www.youtube.com/watch?v=g8R6IKgllKA	한국어 자막에서 추천 발언 확인		
+2026-12-05	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	인사이더	시청처 미확인	https://www.youtube.com/watch?v=Qpk07SzywfM	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	폭풍의 언덕	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	유 캔 씨 에브리씽	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	와일드 호스 나인	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/waildeu-hoseu-nain	2026-12-27
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	오디세이	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	스파이더맨: 브랜드 뉴 데이	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	백룸	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	디거	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	꿈꾸던 모험	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	옵세션	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	시크릿 에이전트	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	시라트	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	센티멘탈 밸류	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	사운드 오브 폴링	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	마티 슈프림	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	마른 잎	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	두 검사	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	누벨바그	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	고독의 오후	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	유레카	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-12-02	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	퍼시픽션	시청처 미확인	https://www.youtube.com/watch?v=HMeapeYSMnA	한국어 자막에서 추천 발언 확인		
+2026-11-29	UCpr2S3SBmyjvrx9Q4pLUZHw	movie trip 무비트립	다크랜드: 더 리턴	시청처 미확인	https://www.youtube.com/watch?v=C9qWQv7DZyI	한국어 자막에서 추천 발언 확인		
+2026-11-24	UCaHGOzOyeYzLQeKsVkfLEGA	지무비 : G Movie	대리수능	시청처 미확인	https://www.youtube.com/watch?v=X7E-qbnB3P8	한국어 자막에서 추천 발언 확인 (11:12)		
+2026-11-24	UC79hJz6y1EEiIkwfHOuWC4w	김시선	대리수능	시청처 미확인	https://www.youtube.com/watch?v=5imfT-ElAdg	한국어 자막에서 추천 발언 확인		
+2026-11-22	UCaHGOzOyeYzLQeKsVkfLEGA	지무비 : G Movie	터미널 리스트	시청처 미확인	https://www.youtube.com/watch?v=43KP7_1KnlM	한국어 자막에서 추천 발언 확인		
+2026-11-21	UCPpfTHg0QAHH4WqKZuLzimg	기묘한 케이지	드롭아웃	시청처 미확인	https://www.youtube.com/watch?v=WFTD7RzbEeU	한국어 자막에서 추천 발언 확인		
+2026-11-20	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	베터 콜 사울	시청처 미확인	https://www.youtube.com/watch?v=xLaXKVLyRMQ	한국어 자막에서 추천 발언 확인		
+2026-11-20	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	브레이킹 배드	시청처 미확인	https://www.youtube.com/watch?v=xLaXKVLyRMQ	한국어 자막에서 추천 발언 확인		
+2026-11-20	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	아마코드	시청처 미확인	https://www.youtube.com/watch?v=xLaXKVLyRMQ	한국어 자막에서 추천 발언 확인		
+2026-11-15	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	더 커버넌트	시청처 미확인	https://www.youtube.com/watch?v=Fefe17I9aQ4	한국어 자막에서 추천 발언 확인		
+2026-11-13	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	이니셰린의 밴시	시청처 미확인	https://www.youtube.com/watch?v=bGr-0Sod_qw	한국어 자막에서 추천 발언 확인		
+2026-11-13	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	쓰리 빌보드	시청처 미확인	https://www.youtube.com/watch?v=bGr-0Sod_qw	한국어 자막에서 추천 발언 확인		
+2026-11-13	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	킬러들의 도시	시청처 미확인	https://www.youtube.com/watch?v=bGr-0Sod_qw	한국어 자막에서 추천 발언 확인		
+2026-11-09	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	드골: 저항의 시작	시청처 미확인	https://www.youtube.com/watch?v=Sq2jL_hzrGE	한국어 자막에서 추천 발언 확인		
+2026-11-07	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	괴물	시청처 미확인	https://www.youtube.com/watch?v=3baTA3lOho4	한국어 자막에서 추천 발언 확인		
+2026-11-06	UCPpfTHg0QAHH4WqKZuLzimg	기묘한 케이지	가능한 사랑	넷플릭스	https://www.youtube.com/watch?v=o-uwnGRvgVs	한국어 자막에서 추천 발언 확인 (0:15)	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/ganeunghan-sarang	2026-12-27
+2026-10-30	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	하트 오브 비스트	시청처 미확인	https://www.youtube.com/watch?v=AyIvKXcq9N4	한국어 자막에서 추천 발언 확인		
+2026-10-30	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	클레이페이스	시청처 미확인	https://www.youtube.com/watch?v=AyIvKXcq9N4	한국어 자막에서 추천 발언 확인		
+2026-10-30	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	열대의 묵시록	시청처 미확인	https://www.youtube.com/watch?v=AyIvKXcq9N4	한국어 자막에서 추천 발언 확인		
+2026-10-30	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	어셔가의 몰락	시청처 미확인	https://www.youtube.com/watch?v=AyIvKXcq9N4	한국어 자막에서 추천 발언 확인		
+2026-10-30	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	파이란	시청처 미확인	https://www.youtube.com/watch?v=AyIvKXcq9N4	한국어 자막에서 추천 발언 확인		
+2026-10-16	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	쇼군	디즈니+	https://www.youtube.com/watch?v=9IYotNdIv3s	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/TV-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/syogun	2026-12-27
+2026-10-16	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	투 러버스	시청처 미확인	https://www.youtube.com/watch?v=9IYotNdIv3s	한국어 자막에서 추천 발언 확인		
+2026-10-09	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	늑대사냥	넷플릭스|티빙	https://www.youtube.com/watch?v=SczWjKXo7Lc	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/project-wolf-hunting	2026-12-27
+2026-10-03	UCIXvXBYSc9fQ7Ri5SM1r8xA	라이너의 컬쳐쇼크	가능한 사랑	넷플릭스	https://www.youtube.com/watch?v=kU6iq-_iaPE	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/ganeunghan-sarang	2026-12-27
+2026-09-23	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	데칼로그	시청처 미확인	https://www.youtube.com/watch?v=p79OmUwOLY4	한국어 자막에서 추천 발언 확인		
+2026-09-23	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	가능한 사랑	넷플릭스	https://www.youtube.com/watch?v=PpOEjnISDJI	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/ganeunghan-sarang	2026-12-27
+2026-09-11	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	아가미	시청처 미확인	https://www.youtube.com/watch?v=iXONRJzy09I	한국어 자막에서 추천 발언 확인		
+2026-09-11	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	아무 일도 없었다	시청처 미확인	https://www.youtube.com/watch?v=iXONRJzy09I	한국어 자막에서 추천 발언 확인		
+2026-09-11	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	귀여운 여인	시청처 미확인	https://www.youtube.com/watch?v=iXONRJzy09I	한국어 자막에서 추천 발언 확인		
+2026-09-11	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	2001: 스페이스 오디세이	시청처 미확인	https://www.youtube.com/watch?v=iXONRJzy09I	한국어 자막에서 추천 발언 확인		
+2026-08-26	UCb_GEWOGkCTXawWZKDtALwg	구불	드라큘라: 러브 테일	시청처 미확인	https://www.youtube.com/watch?v=Aa9stMOshpE	한국어 자막에서 추천 발언 확인		
+2026-08-26	UCpr2S3SBmyjvrx9Q4pLUZHw	movie trip 무비트립	드라큘라: 러브 테일	시청처 미확인	https://www.youtube.com/watch?v=8kWemcQ0Zcw	한국어 자막에서 추천 발언 확인 (22:10)		
+2026-08-21	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	언더독	시청처 미확인	https://www.youtube.com/watch?v=0AWY7InDUxI	한국어 자막에서 추천 발언 확인		
+2026-08-21	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	시크릿 세탁소	시청처 미확인	https://www.youtube.com/watch?v=0AWY7InDUxI	한국어 자막에서 추천 발언 확인		
+2026-08-20	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	메카닉: 리크루트	시청처 미확인	https://www.youtube.com/watch?v=PvVk8BgO7Qs	한국어 자막에서 추천 발언 확인		
+2026-08-15	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	미드웨이	왓챠|티빙	https://www.youtube.com/watch?v=e0zF1Fj8CsA	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/mideuwei-2019	2026-12-27
+2026-07-31	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	대부	넷플릭스	https://www.youtube.com/watch?v=onAE_ERBdfg	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/the-godfather	2026-12-27
+2026-07-16	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	우리도 사랑일까	시청처 미확인	https://www.youtube.com/watch?v=4GW_ZQBPdAY	한국어 자막에서 추천 발언 확인		
+2026-07-16	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	영화는 영화다	시청처 미확인	https://www.youtube.com/watch?v=4GW_ZQBPdAY	한국어 자막에서 추천 발언 확인		
+2026-07-07	UCb_GEWOGkCTXawWZKDtALwg	구불	샤먼: 미신전	시청처 미확인	https://www.youtube.com/watch?v=qi6iGt_XpMs	한국어 자막에서 추천 발언 확인		
+2026-07-01	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	지옥의 묵시록	시청처 미확인	https://www.youtube.com/watch?v=Cl5MOcdJTxc	한국어 자막에서 추천 발언 확인		
+2026-07-01	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	누구를 위하여 종은 울리나	시청처 미확인	https://www.youtube.com/watch?v=Cl5MOcdJTxc	한국어 자막에서 추천 발언 확인		
+2026-06-26	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	인턴	시청처 미확인	https://www.youtube.com/watch?v=47KqpzZVfFs	한국어 자막에서 추천 발언 확인		
+2026-06-26	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	굿나잇 앤 굿럭	시청처 미확인	https://www.youtube.com/watch?v=47KqpzZVfFs	한국어 자막에서 추천 발언 확인		
+2026-06-21	UCaHGOzOyeYzLQeKsVkfLEGA	지무비 : G Movie	고백부부	왓챠|웨이브|쿠팡플레이	https://www.youtube.com/watch?v=ooSMJ9k0m4Y	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/TV-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/gobaegbubu|https://www.coupangplay.com/content/6f5c265b-7ff2-4e8d-9343-7cae0fd43a47	2026-12-27
+2026-06-05	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	제트	시청처 미확인	https://www.youtube.com/watch?v=xbZOz7ikS5s	한국어 자막에서 추천 발언 확인		
+2026-06-05	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	어스	시청처 미확인	https://www.youtube.com/watch?v=xbZOz7ikS5s	한국어 자막에서 추천 발언 확인		
+2026-06-05	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	세븐	시청처 미확인	https://www.youtube.com/watch?v=xbZOz7ikS5s	한국어 자막에서 추천 발언 확인		
+2026-05-31	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	게이트	넷플릭스|웨이브	https://www.youtube.com/watch?v=iJwPlbM7KCQ	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/geiteu	2026-12-27
+2026-05-22	UCuK80YHBZyyKrr2B1oHrgrw	어퍼컷Tube	위도우스 베이의 저주	시청처 미확인	https://www.youtube.com/watch?v=esgMtOGI-UE	한국어 자막에서 추천 발언 확인		
+2026-05-19	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	FBI: XX 전쟁	시청처 미확인	https://www.youtube.com/watch?v=X6SltXTKtfY	한국어 자막에서 추천 발언 확인		
+2026-05-03	UCpcft4FJXgUjnxWoQYsl7Ug	고몽	친애하는 X	시청처 미확인	https://www.youtube.com/watch?v=jEd9PPwfT88	한국어 자막에서 추천 발언 확인		
+2026-05-03	UCpcft4FJXgUjnxWoQYsl7Ug	고몽	우리들의 블루스	시청처 미확인	https://www.youtube.com/watch?v=jEd9PPwfT88	한국어 자막에서 추천 발언 확인		
+2026-05-03	UCpcft4FJXgUjnxWoQYsl7Ug	고몽	스물다섯 스물하나	시청처 미확인	https://www.youtube.com/watch?v=jEd9PPwfT88	한국어 자막에서 추천 발언 확인		
+2026-05-03	UCpcft4FJXgUjnxWoQYsl7Ug	고몽	빈센조	시청처 미확인	https://www.youtube.com/watch?v=jEd9PPwfT88	한국어 자막에서 추천 발언 확인		
+2026-05-03	UCpcft4FJXgUjnxWoQYsl7Ug	고몽	여신강림	시청처 미확인	https://www.youtube.com/watch?v=jEd9PPwfT88	한국어 자막에서 추천 발언 확인		
+2026-05-03	UCpcft4FJXgUjnxWoQYsl7Ug	고몽	호텔 델루나	시청처 미확인	https://www.youtube.com/watch?v=jEd9PPwfT88	한국어 자막에서 추천 발언 확인		
+2026-05-03	UCpcft4FJXgUjnxWoQYsl7Ug	고몽	사랑의 불시착	시청처 미확인	https://www.youtube.com/watch?v=jEd9PPwfT88	한국어 자막에서 추천 발언 확인		
+2026-05-03	UCpcft4FJXgUjnxWoQYsl7Ug	고몽	나의 아저씨	시청처 미확인	https://www.youtube.com/watch?v=jEd9PPwfT88	한국어 자막에서 추천 발언 확인		
+2026-05-03	UCpcft4FJXgUjnxWoQYsl7Ug	고몽	비밀의 숲	시청처 미확인	https://www.youtube.com/watch?v=jEd9PPwfT88	한국어 자막에서 추천 발언 확인		
+2026-05-03	UCpcft4FJXgUjnxWoQYsl7Ug	고몽	도깨비	시청처 미확인	https://www.youtube.com/watch?v=jEd9PPwfT88	한국어 자막에서 추천 발언 확인		
+2026-04-17	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	힌드의 목소리	시청처 미확인	https://www.youtube.com/watch?v=ShD4nzF9ix4	한국어 자막에서 추천 발언 확인		
+2026-04-17	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	그녀에게	시청처 미확인	https://www.youtube.com/watch?v=ShD4nzF9ix4	한국어 자막에서 추천 발언 확인		
+2026-04-04	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	더 와일드: 야수들의 전쟁	시청처 미확인	https://www.youtube.com/watch?v=RVxBbsQpKuI	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/deo-waildeu-yasudeulyi-jeonjaeng	2026-12-27
+2026-04-03	UCaHGOzOyeYzLQeKsVkfLEGA	지무비 : G Movie	리바운드	시청처 미확인	https://www.youtube.com/watch?v=zA725POUTLU	한국어 자막에서 추천 발언 확인		
+2026-04-03	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	직장상사 길들이기	디즈니+	https://www.youtube.com/watch?v=qre4tvi2h7o	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/jigjangsangsa-gildeuligi	2026-12-27
+2026-04-03	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	워스	시청처 미확인	https://www.youtube.com/watch?v=qre4tvi2h7o	한국어 자막에서 추천 발언 확인		
+2026-04-03	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	빌리 엘리어트	시청처 미확인	https://www.youtube.com/watch?v=qre4tvi2h7o	한국어 자막에서 추천 발언 확인		
+2026-04-03	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	모래 그릇	시청처 미확인	https://www.youtube.com/watch?v=qre4tvi2h7o	한국어 자막에서 추천 발언 확인		
+2026-03-13	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	아마데우스	시청처 미확인	https://www.youtube.com/watch?v=faaylx6Jvws	한국어 자막에서 추천 발언 확인		
+2026-03-05	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	스푸트닉	왓챠|웨이브	https://www.youtube.com/watch?v=lHGjJEUrTXo	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/seuputeunig	2026-12-27
+2026-02-27	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	센티멘탈 밸류	시청처 미확인	https://www.youtube.com/watch?v=OVt-wkNwt8k	한국어 자막에서 추천 발언 확인		
+2026-02-27	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	더 원더	시청처 미확인	https://www.youtube.com/watch?v=OVt-wkNwt8k	한국어 자막에서 추천 발언 확인		
+2026-02-27	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	큐어	시청처 미확인	https://www.youtube.com/watch?v=OVt-wkNwt8k	한국어 자막에서 추천 발언 확인		
+2026-02-27	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	특급 비밀	시청처 미확인	https://www.youtube.com/watch?v=OVt-wkNwt8k	한국어 자막에서 추천 발언 확인		
+2026-02-25	UC79hJz6y1EEiIkwfHOuWC4w	김시선	우리는 매일매일	시청처 미확인	https://www.youtube.com/watch?v=EmOoGgX00fE	한국어 자막에서 추천 발언 확인		
+2026-02-06	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	왕과 사는 남자	시청처 미확인	https://www.youtube.com/watch?v=OYVSHdMLRkA	한국어 자막에서 추천 발언 확인		
+2026-02-06	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	더 뷰티	시청처 미확인	https://www.youtube.com/watch?v=OYVSHdMLRkA	한국어 자막에서 추천 발언 확인		
+2026-02-06	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	겨울의 빛	시청처 미확인	https://www.youtube.com/watch?v=OYVSHdMLRkA	한국어 자막에서 추천 발언 확인		
+2026-02-06	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	어쩔수가없다	넷플릭스|티빙	https://www.youtube.com/watch?v=OYVSHdMLRkA	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/eojjeolsugaeobsda	2026-12-27
+2026-02-06	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	고백의 역사	시청처 미확인	https://www.youtube.com/watch?v=OYVSHdMLRkA	한국어 자막에서 추천 발언 확인		
+2026-02-06	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	오늘의 여자 주인공	시청처 미확인	https://www.youtube.com/watch?v=OYVSHdMLRkA	한국어 자막에서 추천 발언 확인		
+2026-01-30	UCaHGOzOyeYzLQeKsVkfLEGA	지무비 : G Movie	나의 가해자에게	왓챠	https://www.youtube.com/watch?v=fTfjL7D8Ff8	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/TV-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/nayi-gahaejaege	2026-12-27
+2026-01-28	UC79hJz6y1EEiIkwfHOuWC4w	김시선	직장상사 길들이기	디즈니+	https://www.youtube.com/watch?v=FJ_blJkrWnw	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/jigjangsangsa-gildeuligi	2026-12-27
+2026-01-20	UCpCiIDf9UrfRqte55FHWlYQ	드림텔러 DREAM TELLER	더 재킷	왓챠	https://www.youtube.com/watch?v=kT4RDRrh2Ew	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/the-jacket	2026-12-27
+2026-01-20	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	그의 이야기 & 그녀의 이야기	시청처 미확인	https://www.youtube.com/watch?v=07tOE6jO29U	한국어 자막에서 추천 발언 확인		
+2026-01-20	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	기차의 꿈	시청처 미확인	https://www.youtube.com/watch?v=07tOE6jO29U	한국어 자막에서 추천 발언 확인		
+2026-01-20	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	더 디그	시청처 미확인	https://www.youtube.com/watch?v=07tOE6jO29U	한국어 자막에서 추천 발언 확인		
+2026-01-14	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	라디오 스타	시청처 미확인	https://www.youtube.com/watch?v=79hrPC9YsSw	한국어 자막에서 추천 발언 확인		
+2026-01-14	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	인정사정 볼 것 없다	시청처 미확인	https://www.youtube.com/watch?v=79hrPC9YsSw	한국어 자막에서 추천 발언 확인		
+2026-01-14	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	기쁜 우리 젊은 날	시청처 미확인	https://www.youtube.com/watch?v=79hrPC9YsSw	한국어 자막에서 추천 발언 확인		
+2026-01-14	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	깊고 푸른 밤	시청처 미확인	https://www.youtube.com/watch?v=79hrPC9YsSw	한국어 자막에서 추천 발언 확인		
+2026-01-14	UCuKKkBSGK4e9fuaquWXorJg	B tv 이동진의 파이아키아	만다라	시청처 미확인	https://www.youtube.com/watch?v=79hrPC9YsSw	한국어 자막에서 추천 발언 확인		
+2026-01-02	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	코드: G 주목의 시작	시청처 미확인	https://www.youtube.com/watch?v=8gQYua_i2xA	한국어 자막에서 추천 발언 확인		
+2026-01-02	UCMYhq9OyGI5UEz_NTAoHY7A	매불쇼 · 시네마지옥	원스 어폰 어 타임 인 아메리카	시청처 미확인	https://www.youtube.com/watch?v=8gQYua_i2xA	한국어 자막에서 추천 발언 확인		
+2025-12-14	UCpr2S3SBmyjvrx9Q4pLUZHw	movie trip 무비트립	더 게스트	시청처 미확인	https://www.youtube.com/watch?v=WQF8eoASKBQ	한국어 자막에서 추천 발언 확인 (19:15)		
+2025-02-15	UCaHGOzOyeYzLQeKsVkfLEGA	지무비 : G Movie	라스트 듀얼: 최후의 결투	디즈니+	https://www.youtube.com/watch?v=iBL3EHQN2I0	한국어 자막에서 추천 발언 확인	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/deo-raseuteu-dyueol	2026-12-27
+2025-01-24	UC79hJz6y1EEiIkwfHOuWC4w	김시선	스터디그룹	시청처 미확인	https://www.youtube.com/watch?v=-jqbEL-iRgE	한국어 자막에서 추천 발언 확인 (25:08)		
+2024-11-11	UC5biYYSX5sh4QR98ekCd8KA	출발! 비디오 여행	리얼 스틸	시청처 미확인	https://www.youtube.com/watch?v=JiiAbYsYioM	한국어 자막에서 추천 발언 확인		
+2024-07-29	UC5biYYSX5sh4QR98ekCd8KA	출발! 비디오 여행	치어리딩 클럽	시청처 미확인	https://www.youtube.com/watch?v=Z9mk4BE-oQM	한국어 자막에서 추천 발언 확인		
+2024-07-29	UC5biYYSX5sh4QR98ekCd8KA	출발! 비디오 여행	족구왕	시청처 미확인	https://www.youtube.com/watch?v=Z9mk4BE-oQM	한국어 자막에서 추천 발언 확인		
+2024-07-29	UC5biYYSX5sh4QR98ekCd8KA	출발! 비디오 여행	킹콩을 들다	시청처 미확인	https://www.youtube.com/watch?v=Z9mk4BE-oQM	한국어 자막에서 추천 발언 확인		
+2023-12-23	UCb_GEWOGkCTXawWZKDtALwg	구불	세렌디피티	왓챠	https://www.youtube.com/watch?v=Iofu2CA458I	한국어 자막에서 추천 발언 확인 (27:14)	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/serendipity	2026-12-27
+2023-12-11	UC5biYYSX5sh4QR98ekCd8KA	출발! 비디오 여행	헌트	시청처 미확인	https://www.youtube.com/watch?v=v1_Q-4LYGMk	한국어 자막에서 추천 발언 확인		
+2022-12-21	UCPpfTHg0QAHH4WqKZuLzimg	기묘한 케이지	오펜하이머	시청처 미확인	https://www.youtube.com/watch?v=yXohUwy_kHw	한국어 자막에서 추천 발언 확인 (0:17)		
+2022-09-16	UCaHGOzOyeYzLQeKsVkfLEGA	지무비 : G Movie	늑대사냥	넷플릭스|티빙	https://www.youtube.com/watch?v=uAxdSV_uayw	한국어 자막에서 추천 발언 확인 (8:32)	https://www.justwatch.com/kr/%EC%98%81%ED%99%94/project-wolf-hunting	2026-12-27
+2014-04-05	UCb-jCr2tAZT3aj-RqfEF7MA	SBS · 영화는 수다다	캡틴 아메리카: 윈터 솔져	시청처 미확인	https://www.youtube.com/watch?v=zuJtUNtwBCY	한국어 자막에서 추천 발언 확인		
+2013-12-14	UCb-jCr2tAZT3aj-RqfEF7MA	SBS · 영화는 수다다	어바웃 타임	시청처 미확인	https://www.youtube.com/watch?v=cVNZtgLbpzo	한국어 자막에서 추천 발언 확인		
+2013-12-06	UCb-jCr2tAZT3aj-RqfEF7MA	SBS · 영화는 수다다	머드	시청처 미확인	https://www.youtube.com/watch?v=Z1k6Xyv3ZKg	한국어 자막에서 추천 발언 확인		
+2013-03-09	UCb-jCr2tAZT3aj-RqfEF7MA	SBS · 영화는 수다다	제로 다크 서티	시청처 미확인	https://www.youtube.com/watch?v=p36lVb6Gri8	한국어 자막에서 추천 발언 확인		
+2012-12-23	UCb-jCr2tAZT3aj-RqfEF7MA	SBS · 영화는 수다다	50/50	시청처 미확인	https://www.youtube.com/watch?v=1ob8Z2LZxC0	한국어 자막에서 추천 발언 확인		

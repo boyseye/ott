@@ -1,11 +1,13 @@
-function parseRegistry(text) {
+function parseRegistry(text, expectedSources = 31) {
   const channels = new Map();
   const records = [];
   const seen = new Set();
   let period, header;
   let pending = 0;
-  for (const line of text.trimEnd().split(/\r?\n/)) {
+  let partial = false;
+  for (const line of text.split(/\r?\n/)) {
     const fields = line.split('\t');
+    if (fields[0] === '# 수집상태') partial = fields[1] === '중간 집계';
     if (fields[0] === '# 확인대기') pending++;
     if (fields[0] === '# 검색기간') period = fields.slice(1);
     if (fields[0] === '# 채널') channels.set(fields[1], {name: fields[2], listed: Number(fields[3]), videos: new Set()});
@@ -28,6 +30,6 @@ function parseRegistry(text) {
       records.push({date, author, titles:[title], provider, url, evidence, guide, checked, program:title});
     }
   }
-  if (!header || !period || channels.size !== 31) throw Error('TXT 출처 목록 오류');
-  return {records, channels, period, pending, total:seen.size};
+  if (!header || !period || channels.size !== expectedSources) throw Error('TXT 출처 목록 오류');
+  return {records, channels, period, pending, partial, total:seen.size};
 }

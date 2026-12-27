@@ -26,6 +26,12 @@ jobs:
             curl --retry 8 --retry-all-errors -fsS "http://127.0.0.1:18086/$file" -o /tmp/asset
             cmp "site/$file" /tmp/asset
           done
+          for file in subtitle-recommendations.txt subtitle-totals.txt; do
+            if [ -f "site/$file" ]; then
+              curl -fsS "http://127.0.0.1:18086/$file" -o /tmp/asset
+              cmp "site/$file" /tmp/asset
+            fi
+          done
           docker run --rm "ott-collector:$GITHUB_SHA" python -c "import refresh_registry"
       - name: Export tested images
         run: docker save "ott-web:$GITHUB_SHA" "ott-collector:$GITHUB_SHA" | gzip -1 > ott-images.tar.gz

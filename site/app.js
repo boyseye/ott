@@ -83,9 +83,19 @@ function render() {
   for (const tab of document.querySelector('#providers').children) tab.setAttribute('aria-pressed', String(tab.textContent === provider));
 }
 async function loadRegistry() {
-  const response = await fetch('recommendations.txt', {cache:'no-store'});
+  let response = await fetch('subtitle-recommendations.txt', {cache:'no-store'});
+  const subtitles = response.status !== 404;
+  if (!subtitles) response = await fetch('recommendations.txt', {cache:'no-store'});
   if (!response.ok) throw Error('HTTP ' + response.status);
-  const data = parseRegistry(await response.text());
+  const data = parseRegistry(await response.text(), subtitles ? 33 : 31);
+  if (subtitles) {
+    const download = document.querySelector('.archive-link a');
+    download.href = 'subtitle-totals.txt';
+    download.download = 'subtitle-totals.txt';
+    download.textContent = (data.partial ? '작품별 추천 중간 집계' : '작품별 추천 집계') + ' TXT 다운로드 ↓';
+    document.querySelector('#source-method').textContent =
+      '한국어 자막에서 추천이 확인된 영상으로 집계합니다. 같은 영상에서 한 작품은 한 건으로 셉니다. 시청처는 한국 기준 확인일의 구독·광고형 서비스입니다.';
+  }
   catalog = data.records;
   const main = ['넷플릭스','디즈니+','티빙','쿠팡플레이'];
   const others = [...new Set(catalog.map(r => r.provider))].filter(p => !main.includes(p) && p !== '시청처 미확인').sort();
@@ -97,11 +107,14 @@ async function loadRegistry() {
   }
   const dates = catalog.map(row => row.date).sort();
   const represented = [...data.channels.values()].filter(c => c.videos.size).length;
-  document.querySelector('#data-info').textContent = '검색 ' + data.period.join(' ~ ') +
+  document.querySelector('#data-info').textContent = (data.partial ? '20년치 자막 수집 중 · 중간 집계 · ' : '') + '검색 ' + data.period.join(' ~ ') +
     ' · 확인 기록 ' + dates[0] + ' ~ ' + dates[dates.length-1] + ' · ' +
-    represented + '/31개 출처에서 영상별 작품 추천 ' + data.total + '건 · 확인 대기 영상 ' + data.pending + '개';
+    represented + '/' + data.channels.size + '개 출처에서 영상별 작품 추천 ' + data.total + '건' +
+    (subtitles ? '' : ' · 확인 대기 영상 ' + data.pending + '개');
   for (const channel of data.channels.values()) {
-    document.querySelector('#channel-counts').append(node('li', channel.name + ' · 공개 목록 ' + channel.listed + '개 · 추천 확인 영상 ' + channel.videos.size + '개'));
+    document.querySelector('#channel-counts').append(node('li', channel.name +
+      (subtitles ? '' : ' · 공개 목록 ' + channel.listed + '개') +
+      ' · 추천 확인 영상 ' + channel.videos.size + '개'));
   }
   render();
 }
