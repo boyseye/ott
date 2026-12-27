@@ -72,7 +72,8 @@ for (const months of [1,2]) {
   assert.equal(ranked(multipleProviders,'N','2026-12-27',months).length,1);
 }
 vm.runInContext(fs.readFileSync('site/registry.js','utf8'),context);
-const parseRegistry = vm.runInContext('parseRegistry',context);
+const { parseRegistry, combineRegistries, titleKey } = vm.runInContext('({parseRegistry, combineRegistries, titleKey})',context);
+assert.equal(titleKey('와일드 호스 나인'), titleKey('와일드 호스나인'));
 const txt = fs.readFileSync('site/recommendations.txt','utf8');
 const registry = parseRegistry(txt);
 const channels = JSON.parse(fs.readFileSync('scripts/channels.json','utf8'));
@@ -94,6 +95,21 @@ if (fs.existsSync('site/subtitle-recommendations.txt') || fs.existsSync('site/su
     assert.match(fields[2],/^[1-9]\d*$/);
     return sum + Number(fields[2]);
   },0);
+  const merged = combineRegistries(registry, subtitles);
+  const expected = new Set([...registry.records, ...subtitles.records].map(
+    record => record.url + '\t' + titleKey(record.titles[0])
+  ));
+  assert.equal(merged.channels.size, 33);
+  assert.equal(merged.records.length, expected.size);
+  assert.equal(merged.total, expected.size);
+  const wildHorseNine = item => item.title === '와일드 호스 나인';
+  const heartOfTheBeast = item => item.title === '하트 오브 비스트';
+  const month = ranked(merged.records, null, '2026-12-28', 1);
+  const twoMonths = ranked(merged.records, null, '2026-12-28', 2);
+  assert.ok(month.find(wildHorseNine).refs.some(record => record.date === '2026-12-02'));
+  assert.equal(twoMonths.find(wildHorseNine).refs.filter(record => record.url.endsWith('DtJrxNc-8kM')).length, 1);
+  assert.ok(!month.find(heartOfTheBeast)?.refs.some(record => record.date === '2026-10-30'));
+  assert.ok(twoMonths.find(heartOfTheBeast).refs.some(record => record.date === '2026-10-30'));
   assert.ok(subtitles.total > 0);
   assert.equal(count,subtitles.total);
   for (const r of subtitles.records) {

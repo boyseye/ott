@@ -41,15 +41,19 @@ def is_watch_guide(url):
     return url.startswith('https://www.justwatch.com/kr/')
 
 
-def offer_links(offers, services):
+def offer_links(offers, subscription_services):
     links = {}
     for offer in offers:
         service = SERVICES.get(offer['package']['clearName'])
         url = offer.get('standardWebURL') or ''
-        if (service in services and offer['monetizationType'] in WATCH_TYPES
-                and watch_service(url) == service):
+        if not service or watch_service(url) != service:
+            continue
+        kind = offer['monetizationType']
+        if kind in WATCH_TYPES:
             links.setdefault(service, url)
-    return sorted(links.values())
+        elif kind in {'BUY', 'RENT'} and service not in subscription_services:
+            links.setdefault(service + ' 구매·대여', url)
+    return links
 
 
 def norm(value):
@@ -69,9 +73,12 @@ def availability(title):
     if len(hits)!=1:
         return [],''
     path,node=next(iter(hits.items()))
-    services=sorted({SERVICES[o['package']['clearName']] for o in node['offers'] if o['monetizationType'] in WATCH_TYPES and o['package']['clearName'] in SERVICES})
+    offers = node['offers']
+    subscriptions = {SERVICES[o['package']['clearName']] for o in offers
+                     if o['monetizationType'] in WATCH_TYPES and o['package']['clearName'] in SERVICES}
+    links = offer_links(offers, subscriptions)
     guide = 'https://www.justwatch.com' + quote(path, safe='/')
-    return services, '|'.join([guide, *offer_links(node['offers'], services)])
+    return sorted(subscriptions | links.keys()), '|'.join([guide, *sorted(set(links.values()))])
 
 def save(path, channels, rows, counts, today):
     rows=sorted(set(rows),key=lambda r:(r[0],r[1],r[5],r[3]),reverse=True)

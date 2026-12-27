@@ -53,3 +53,48 @@ function parseRegistry(text, expectedSources = 31) {
   if (!header || !period || channels.size !== expectedSources) throw Error('TXT 출처 목록 오류');
   return {records, channels, period, pending, partial, total:seen.size};
 }
+
+function titleKey(title) {
+  return title.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+}
+
+function combineRegistries(base, subtitles) {
+  const channels = new Map();
+  const unique = new Map();
+  for (const registry of [base, subtitles]) {
+    for (const [id, channel] of registry.channels) {
+      const existing = channels.get(id);
+      channels.set(id, {
+        ...channel,
+        listed: Math.max(existing?.listed ?? 0, channel.listed),
+        videos: new Set([...(existing?.videos ?? []), ...channel.videos]),
+      });
+    }
+    for (const record of registry.records) {
+      const key = record.url + '\t' + titleKey(record.titles[0]);
+      const existing = unique.get(key);
+      if (!existing) {
+        unique.set(key, record);
+        continue;
+      }
+      // Prefer subtitle evidence and keep the most recently checked viewing information.
+      const availability = existing.checked > record.checked ? existing : record;
+      unique.set(key, {
+        ...record,
+        provider: availability.provider,
+        providers: availability.providers,
+        guide: availability.guide,
+        checked: availability.checked,
+      });
+    }
+  }
+  const period = [base.period[0], subtitles.period[0], base.period[1], subtitles.period[1]].sort();
+  return {
+    ...base,
+    channels,
+    records: [...unique.values()],
+    period: [period[0], period[period.length - 1]],
+    total: unique.size,
+    partial: subtitles.partial,
+  };
+}

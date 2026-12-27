@@ -3,7 +3,14 @@ const next = document.querySelector('#next');
 const status = document.querySelector('#status');
 let catalog = [];
 const range = document.querySelector('#range');
-range.onchange = render;
+const search = document.querySelector('#title-search');
+let searchStart = 0;
+function resetSearchPage() {
+  searchStart = 0;
+  render();
+}
+range.onchange = resetSearchPage;
+search.oninput = resetSearchPage;
 const cache = new Map();
 let pageDay = koreaDay();
 
@@ -38,7 +45,8 @@ function row(item, rank) {
   const watch = document.createElement('div');
   watch.className = 'watch-links';
   for (const [service, href] of watchLinks) {
-    const link = node('a', service + '에서 보기 ↗');
+    const paid = services.includes(service + ' 구매·대여') && !services.includes(service);
+    const link = node('a', service + (paid ? ' 구매·대여 ↗' : '에서 보기 ↗'));
     link.href = href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -71,7 +79,11 @@ function row(item, rank) {
 function render() {
   if (!catalog.length) return;
   const today = koreaDay();
-  if (today !== pageDay) { cache.clear(); pageDay = today; }
+  if (today !== pageDay) {
+    cache.clear();
+    searchStart = 0;
+    pageDay = today;
+  }
   const months = Number(range.value);
   const firstDay = periodStart(today, months);
   document.querySelector('#period').textContent = firstDay.replaceAll('-', '.') + ' — ' + today.replaceAll('-', '.');
@@ -84,7 +96,10 @@ function render() {
     cache.set(months, {pool, covered, programs, start: 0});
   }
   const selection = cache.get(months);
-  const {pool, covered, programs, start} = selection;
+  const {covered, programs} = selection;
+  const query = titleKey(search.value);
+  const pool = query ? selection.pool.filter(item => titleKey(item.title).includes(query)) : selection.pool;
+  const start = query ? searchStart : selection.start;
   const monthIndex = day => Number(day.slice(0,4))*12 + Number(day.slice(5,7));
   const calendarMonths = monthIndex(today) - monthIndex(firstDay) + 1;
   document.querySelector('#coverage').textContent = range.value === '1' ? '' :
@@ -96,32 +111,38 @@ function render() {
   }));
   document.querySelector('#programs').hidden = !programs.length;
   const batch = nextBatch(pool, start);
-  document.querySelector('#heading').textContent = start ? '재추천' : '전체 추천';
+  document.querySelector('#heading').textContent = query ? '작품 검색 결과' : (start ? '재추천' : '전체 추천');
   list.replaceChildren(...batch.map((item, index) => row(item, index + 1)));
   const remaining = pool.length - start - batch.length;
   next.disabled = remaining === 0;
   status.textContent = pool.length
     ? '확인된 추천 ' + pool.length + '편 중 ' + (start + 1) + '–' + (start + batch.length) + '번째 작품 표시'
-    : '선택한 조건에서 확인된 추천이 없습니다.';
+    : (query ? '선택한 기간에 이 작품의 추천 기록이 없습니다. 기간을 넓혀 보세요.' : '선택한 기간에 확인된 추천이 없습니다.');
   status.textContent += remaining
     ? ' · 재추천 가능 ' + remaining + '편'
     : ' · 재추천할 작품이 더 없습니다.';
   next.onclick = () => {
     if (remaining > 0) {
-      selection.start += batch.length;
+      if (query) searchStart += batch.length;
+      else selection.start += batch.length;
       render();
     }
   };
 }
 async function loadRegistry() {
-  let response = await fetch('subtitle-recommendations.txt', {cache:'no-store'});
-  const subtitles = response.status !== 404;
-  if (!subtitles) response = await fetch('recommendations.txt', {cache:'no-store'});
-  if (!response.ok) throw Error('HTTP ' + response.status);
-  const data = parseRegistry(await response.text(), subtitles ? 33 : 31);
-  if (subtitles) {
+  const [baseResponse, subtitleResponse] = await Promise.all([
+    fetch('recommendations.txt', {cache:'no-store'}),
+    fetch('subtitle-recommendations.txt', {cache:'no-store'}),
+  ]);
+  if (!baseResponse.ok) throw Error('HTTP ' + baseResponse.status);
+  const base = parseRegistry(await baseResponse.text());
+  let data = base;
+  if (subtitleResponse.status !== 404) {
+    if (!subtitleResponse.ok) throw Error('HTTP ' + subtitleResponse.status);
+    const subtitles = parseRegistry(await subtitleResponse.text(), 33);
+    data = combineRegistries(base, subtitles);
     document.querySelector('#source-method').textContent =
-      '한국어 자막에서 추천이 확인된 영상으로 집계합니다. 같은 영상에서 한 작품은 한 건으로 셉니다. 시청처는 한국 기준 확인일의 구독·광고형 서비스입니다.';
+      '영상 제목·설명·챕터와 한국어 자막에서 확인한 추천을 함께 집계합니다. 같은 영상의 같은 작품은 한 건으로 셉니다. 시청처는 확인일의 한국 기준입니다.';
   }
   catalog = data.records;
   const dates = catalog.map(row => row.date).sort();
@@ -129,10 +150,10 @@ async function loadRegistry() {
   document.querySelector('#data-info').textContent = (data.partial ? '20년치 자막 수집 중 · 중간 집계 · ' : '') + '검색 ' + data.period.join(' ~ ') +
     ' · 확인 기록 ' + dates[0] + ' ~ ' + dates[dates.length-1] + ' · ' +
     represented + '/' + data.channels.size + '개 출처에서 영상별 작품 추천 ' + data.total + '건' +
-    (subtitles ? '' : ' · 확인 대기 영상 ' + data.pending + '개');
+    ' · 확인 대기 영상 ' + data.pending + '개';
   for (const channel of data.channels.values()) {
     document.querySelector('#channel-counts').append(node('li', channel.name +
-      (subtitles ? '' : ' · 공개 목록 ' + channel.listed + '개') +
+      (channel.listed ? ' · 공개 목록 ' + channel.listed + '개' : '') +
       ' · 추천 확인 영상 ' + channel.videos.size + '개'));
   }
   render();
